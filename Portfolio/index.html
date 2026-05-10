@@ -1,0 +1,1931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>OJT E-Portfolio – Chris D. La Rosa</title>
+<link rel="icon" type="image/png" href="cast.png"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --sidebar-w:290px;
+  --topbar-h:50px;
+  --navy:#1a237e;
+  --navy2:#283593;
+  --blue:#3949ab;
+  --blue-light:#e8eaf6;
+  --accent:#3f51b5;
+  --text:#1a1a2e;
+  --muted:#6b7280;
+  --border:#e5e7eb;
+  --bg:#f4f5f7;
+  --card:#ffffff;
+  --gold:#f59e0b;
+}
+#appendix-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+#sec-appendices .section-card {
+    margin-left: 0;
+    width: 100%;
+}
+#appendix-list > div {
+  width: 100%;
+  box-sizing: border-box;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  /* Prevent horizontal scroll caused by fixed sidebar */
+  overflow-x:hidden;
+}
+
+/* ── TOPBAR ── */
+.topbar{
+  position:fixed;top:0;left:0;right:0;height:var(--topbar-h);z-index:300;
+  background:var(--navy);color:white;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 1.25rem;
+  box-shadow:0 2px 8px rgba(0,0,0,0.2);
+}
+.topbar-brand{display:flex;align-items:center;gap:0.6rem;font-size:0.9rem;font-weight:600}
+.topbar-brand svg{width:20px;height:20px;fill:white;flex-shrink:0}
+.topbar-socials{display:flex;gap:0.5rem}
+.topbar-socials a{
+  width:28px;height:28px;border-radius:50%;
+  background:rgba(255,255,255,0.15);
+  display:flex;align-items:center;justify-content:center;
+  color:white;text-decoration:none;font-size:0.7rem;font-weight:700;
+  transition:background 0.2s;
+}
+.topbar-socials a:hover{background:rgba(255,255,255,0.3)}
+.hamburger-btn{
+  display:none;background:none;border:none;color:white;
+  cursor:pointer;padding:4px;flex-direction:column;gap:4px;
+}
+.hamburger-btn span{display:block;width:20px;height:2px;background:white;border-radius:2px}
+
+/* ── LAYOUT ── */
+.layout{
+  display:block;
+  margin-top:var(--topbar-h);
+  min-height:calc(100vh - var(--topbar-h));
+}
+
+/* ── SIDEBAR ── */
+.sidebar{
+  width:var(--sidebar-w);
+  flex-shrink:0;
+  background:var(--card);
+  border-right:1px solid var(--border);
+  position:fixed;top:var(--topbar-h);left:0;bottom:0;
+  overflow-y:auto;z-index:200;
+  display:flex;flex-direction:column;
+}
+.sidebar-profile{
+  padding:1.5rem 1rem;text-align:center;
+  border-bottom:1px solid var(--border);
+}
+.profile-avatar{
+  width:80px;height:80px;border-radius:50%;
+  background:#e8eaf6;
+  margin:0 auto 0.6rem;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.6rem;font-weight:700;color:white;
+  border:2px solid var(--border);
+  transition:transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  cursor:pointer;
+}
+.profile-avatar:hover{
+  transform:scale(1.30);
+  border-color:var(--accent);
+  box-shadow:0 4px 16px rgba(63,81,181,0.25);
+}
+.profile-name{font-size:0.85rem;font-weight:700;color:var(--text);margin-bottom:0.2rem}
+.profile-role{font-size:0.7rem;color:var(--muted)}
+.sidebar-label{
+  font-size:0.62rem;letter-spacing:2px;text-transform:uppercase;
+  color:var(--muted);font-weight:600;
+  padding:1rem 1rem 0.4rem;
+}
+.sidebar-nav{flex:1}
+.nav-item{position:relative}
+.nav-link{
+  display:flex;align-items:center;gap:0.6rem;
+  padding:0.55rem 1rem;font-size:0.8rem;color:var(--muted);
+  cursor:pointer;transition:all 0.15s;font-weight:500;
+  border-left:3px solid transparent;
+  user-select:none;
+}
+.nav-link:hover{background:var(--blue-light);color:var(--accent)}
+.nav-link.active{background:var(--blue-light);color:var(--accent);border-left-color:var(--accent)}
+.nav-link svg{width:15px;height:15px;flex-shrink:0}
+.nav-link .chevron{margin-left:auto;transition:transform 0.2s;width:12px;height:12px}
+.nav-link.open .chevron{transform:rotate(90deg)}
+.subnav{display:none;background:#fafafa}
+.subnav.open{display:block}
+.subnav-link{
+  display:block;padding:0.45rem 1rem 0.45rem 2.5rem;
+  font-size:0.75rem;color:var(--muted);cursor:pointer;
+  transition:all 0.15s;font-weight:400;
+}
+.subnav-link:hover{color:var(--accent);background:var(--blue-light)}
+.subnav-link.active{color:var(--accent);font-weight:500}
+.sidebar-footer{
+  padding:0.75rem 1rem;border-top:1px solid var(--border);
+  font-size:0.7rem;text-align:center;color:var(--muted);
+}
+.sidebar-footer strong{color:var(--navy);display:block;margin-bottom:0.15rem}
+
+/* ── MAIN CONTENT ── */
+.main{
+  margin-left:var(--sidebar-w);
+  padding:2rem 2rem 4rem;
+  box-sizing:border-box;
+  min-height:calc(100vh - var(--topbar-h));
+  overflow-x:hidden;
+  /* Force content to never go under sidebar */
+  min-width:0;
+}
+#sec-appendices.active {
+  margin-top: -30rem;
+}
+.content-section{display:none;width:100%;max-width:100%;box-sizing:border-box}
+.content-section.active{display:block}
+
+#sec-appendices {
+  
+  margin-left: 300px;
+  margin-top: 0;
+  padding-top: 0;
+  overflow: hidden;
+  width:75%;
+  box-sizing: border-box;
+}
+#sec-appendices > .section-card:first-child {
+  margin-top: 0;
+}
+#appendix-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  width: 50%;
+  margin: 0 0 1rem 0;
+  padding: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+#appendix-list > div {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+/* ── TITLE PAGE ── */
+.title-card{
+  background:var(--card);border-radius:12px;
+  box-shadow:0 2px 12px rgba(0,0,0,0.06);
+  overflow:hidden;margin-bottom:1.5rem;
+}
+.title-banner{
+  background:linear-gradient(135deg,rgba(26,35,126,0.75),rgba(40,53,147,0.75)),
+             url('background.png') center/cover no-repeat;
+  padding:2.5rem 2rem;text-align:center;color:white;
+  position:relative;overflow:hidden;
+}
+.title-banner::before{
+  content:'ON-THE-JOB-TRAINING';
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  font-size:clamp(1.8rem,5vw,3.5rem);font-weight:900;
+  color:white;letter-spacing:2px;opacity:1;
+  white-space:nowrap;line-height:1;
+}
+.title-banner-text{position:relative;z-index:1;margin-top:4rem}
+.title-banner-text p{font-size:0.8rem;letter-spacing:2px;opacity:0.85;text-transform:uppercase}
+.title-logos{
+  position:relative;z-index:1;
+  display:flex;gap:0.75rem;justify-content:center;align-items:center;
+  margin-bottom:0.5rem;
+}
+.logo-circle{
+  margin-bottom:40px;width:60px;height:58px;border-radius:50%;
+  background:rgba(255,255,255,0.95);
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.55rem;font-weight:800;color:var(--navy);text-align:center;line-height:1.1;
+  border:2px solid rgba(255,255,255,0.5);
+}
+.logo-rect{
+  padding:0.3rem 0.6rem;background:rgba(255,255,255,0.95);
+  border-radius:6px;font-size:0.55rem;font-weight:800;color:var(--navy);
+}
+.title-info-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:0;
+  border-top:1px solid var(--border);
+}
+.title-info-cell{
+  padding:1rem 1.25rem;border-right:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+.title-info-cell:nth-child(3),.title-info-cell:nth-child(6){border-right:none}
+.title-info-cell:nth-child(4),.title-info-cell:nth-child(5),.title-info-cell:nth-child(6){border-bottom:none}
+.info-cell-label{font-size:0.67rem;color:var(--muted);font-weight:500;margin-bottom:0.25rem;letter-spacing:0.3px}
+.info-cell-value{font-size:0.82rem;font-weight:600;color:var(--text)}
+
+/* ── TABLE OF CONTENTS ── */
+.toc-card{background:var(--card);border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,0.06);padding:1.75rem;margin-bottom:1.5rem}
+.card-heading{display:flex;align-items:center;gap:0.6rem;margin-bottom:1.25rem}
+.card-heading-icon{
+  width:34px;height:34px;border-radius:8px;background:var(--navy);
+  display:flex;align-items:center;justify-content:center;
+}
+.card-heading-icon svg{width:18px;height:18px;fill:white}
+.card-heading h2{font-size:1.15rem;font-weight:700;color:var(--text)}
+.toc-list{list-style:none}
+.toc-main{
+  display:flex;align-items:center;padding:0.5rem 0;
+  border-bottom:1px dotted var(--border);cursor:pointer;
+  font-size:0.83rem;color:var(--text);font-weight:500;transition:color 0.15s;
+}
+.toc-main:hover{color:var(--accent)}
+.toc-main .toc-dots{flex:1;border-bottom:1px dotted #ccc;margin:0 0.5rem;height:1px;margin-top:2px}
+.toc-chapter{font-weight:700;color:var(--navy)}
+.toc-sub-list{list-style:none;padding-left:1rem;margin-bottom:0.25rem}
+.toc-sub{
+  display:flex;align-items:center;padding:0.3rem 0;
+  border-bottom:1px dotted #eee;cursor:pointer;
+  font-size:0.78rem;color:var(--muted);transition:color 0.15s;
+}
+.toc-sub:hover{color:var(--accent)}
+.toc-sub .toc-dots{flex:1;border-bottom:1px dotted #ddd;margin:0 0.5rem;height:1px;margin-top:2px}
+
+/* ── GENERIC SECTION CARDS ── */
+.section-card{background:var(--card);border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,0.06);padding:1.75rem;margin-bottom:1.5rem}
+.section-title{font-size:1.1rem;font-weight:700;color:var(--text);margin-bottom:1rem;display:flex;align-items:center;gap:0.5rem}
+.section-title::before{content:'';display:inline-block;width:4px;height:18px;background:var(--accent);border-radius:2px}
+.section-subtitle{font-size:0.9rem;font-weight:600;color:var(--navy);margin:1.25rem 0 0.5rem}
+p.body{font-size:0.85rem;color:var(--muted);line-height:1.85;margin-bottom:0.75rem}
+.highlight{
+  background:var(--blue-light);border-left:3px solid var(--accent);
+  border-radius:0 8px 8px 0;padding:1rem 1.25rem;margin:1rem 0;
+}
+.highlight p{font-size:0.85rem;color:var(--navy);font-style:italic;line-height:1.8}
+.highlight .quote-mark{font-size:1.8rem;color:var(--accent);line-height:0.5;margin-bottom:0.25rem}
+
+/* ── INFO GRID ── */
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem}
+.info-box{background:#f9fafb;border:1px solid var(--border);border-radius:8px;padding:1rem}
+.info-box h4{font-size:0.8rem;font-weight:600;color:var(--navy);margin-bottom:0.35rem}
+.info-box p{font-size:0.78rem;color:var(--muted);line-height:1.6}
+
+/* ── TAGS ── */
+.tags{display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:0.75rem}
+.tag{padding:0.25rem 0.7rem;border-radius:50px;font-size:0.72rem;font-weight:500}
+.tag-blue{background:var(--blue-light);color:var(--accent);border:1px solid #c5cae9}
+.tag-gray{background:#f3f4f6;color:#374151;border:1px solid var(--border)}
+
+/* ── TIMELINE ── */
+.timeline{position:relative;padding-left:1.75rem;margin-top:0.75rem}
+.timeline::before{content:'';position:absolute;left:6px;top:8px;bottom:8px;width:1.5px;background:var(--border)}
+.tl-item{position:relative;margin-bottom:1.75rem}
+.tl-dot{position:absolute;left:-1.75rem;top:3px;width:13px;height:13px;border-radius:50%;background:var(--accent);border:2px solid white;box-shadow:0 0 0 2px var(--accent)}
+.tl-num{
+  width:26px;height:26px;border-radius:50%;background:var(--navy);
+  color:white;font-size:0.75rem;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+  position:absolute;left:-1.75rem;top:-2px;
+}
+.tl-date{font-size:0.67rem;color:var(--accent);font-weight:600;letter-spacing:0.5px;text-transform:uppercase;margin-bottom:0.2rem}
+.tl-title{font-size:0.88rem;font-weight:600;color:var(--text);margin-bottom:0.3rem}
+.tl-text{font-size:0.8rem;color:var(--muted);line-height:1.75}
+.tl-list{list-style:none;margin-top:0.4rem}
+.tl-list li{font-size:0.78rem;color:var(--muted);padding:0.15rem 0;display:flex;align-items:start;gap:0.4rem}
+.tl-list li::before{content:'•';color:var(--accent);flex-shrink:0;margin-top:1px}
+
+/* ── RATING BARS ── */
+.rating-row{margin-bottom:0.9rem}
+.rating-header{display:flex;justify-content:space-between;margin-bottom:0.3rem}
+.rating-header span{font-size:0.8rem}
+.rating-header span:first-child{color:var(--text);font-weight:500}
+.rating-header span:last-child{color:var(--accent);font-weight:600}
+.rating-bar{height:7px;background:#e5e7eb;border-radius:4px;overflow:hidden}
+.rating-fill{height:100%;background:linear-gradient(90deg,var(--accent),#7986cb);border-radius:4px}
+
+/* ── EVAL TABLE ── */
+.eval-table{width:100%;border-collapse:collapse;margin-top:0.75rem;font-size:0.8rem}
+.eval-table th{background:#f1f3f9;padding:0.6rem 0.9rem;text-align:left;font-weight:600;color:var(--navy);font-size:0.72rem;letter-spacing:0.3px}
+.eval-table td{padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:var(--text)}
+.eval-table tr:last-child td{border-bottom:none}
+.grade{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--blue-light);color:var(--accent);font-weight:700;font-size:0.75rem}
+
+/* ── APPENDIX GRID ── */
+.appendix-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1rem;margin-top:1rem}
+.appendix-item{
+  background:#f9fafb;border:1px solid var(--border);border-radius:10px;
+  padding:1.25rem;text-align:center;cursor:pointer;transition:all 0.2s;
+}
+.appendix-item:hover{border-color:var(--accent);background:var(--blue-light);transform:translateY(-2px)}
+.appendix-icon{font-size:1.75rem;margin-bottom:0.5rem}
+.appendix-item h4{font-size:0.78rem;font-weight:600;color:var(--navy);margin-bottom:0.2rem}
+.appendix-item p{font-size:0.7rem;color:var(--muted)}
+
+/* ── COMPANY HEADER ── */
+.company-header{
+  display:flex;align-items:center;gap:1.25rem;
+  background:#f1f3f9;border-radius:10px;padding:1.25rem;margin-bottom:1.25rem;
+}
+.company-logo{
+  width:60px;height:60px;border-radius:10px;background:var(--navy);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;font-weight:700;color:white;flex-shrink:0;
+}
+.company-name-big{font-size:1rem;font-weight:700;color:var(--navy)}
+.company-meta{font-size:0.75rem;color:var(--muted);margin-top:0.2rem}
+
+/* ── DETAIL TABLE ── */
+.detail-table{width:100%;font-size:0.8rem;border-collapse:collapse}
+.detail-table td{padding:0.6rem 0.75rem;border-bottom:1px solid var(--border)}
+.detail-table td:first-child{color:var(--muted);width:180px;font-weight:500}
+.detail-table tr:last-child td{border-bottom:none}
+
+/* ── PRAYER CARD ── */
+.prayer-card{background:#f8f9ff;border:1px solid #c5cae9;border-radius:10px;padding:1.5rem;margin-top:1rem}
+.prayer-card .quote-mark{font-size:2.5rem;color:var(--accent);line-height:0.3;margin-bottom:0.5rem}
+.prayer-card p{font-size:0.83rem;color:var(--text);line-height:1.9;margin-bottom:0.75rem}
+.prayer-card .amen{text-align:right;font-style:italic;font-weight:600;color:var(--muted);font-size:0.8rem}
+
+/* ── TERMINAL ANIMATION ── */
+.terminal-block{
+  background:url('backt.png') center/cover no-repeat;
+  border-radius:10px;padding:1.25rem 1.5rem;margin:1.25rem 0;
+  font-family:'Courier New',Courier,monospace;
+  font-size:0.78rem;line-height:1.9;color:#c9d1d9;
+  box-shadow:0 4px 20px rgba(0,0,0,0.3);position:relative;overflow:hidden;
+}
+.terminal-block::before{
+  content:'● ● ●';position:absolute;top:0.5rem;left:0.9rem;
+  color:#ff5f57;font-size:0.7rem;letter-spacing:6px;
+}
+.terminal-prompt{color:#080808}
+.terminal-cmd{color:#057ae1}
+.terminal-key{color:#000000}
+.terminal-val{color:#1a237e}
+.terminal-val-green{color:#24bc24}
+.terminal-val-yellow{color:#66039f}
+.terminal-cursor{display:inline-block;width:8px;height:14px;background:#58a6ff;vertical-align:middle;animation:blink 1s step-end infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* ── CHAPTER NAV CARDS ── */
+.chapter-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin:1.5rem 0}
+.chapter-card{
+  background:linear-gradient(135deg,var(--navy),var(--blue));
+  border-radius:12px;padding:1.25rem 1.5rem;color:white;cursor:pointer;
+  transition:transform 0.2s,box-shadow 0.2s;text-decoration:none;
+  box-shadow:0 4px 14px rgba(26,35,126,0.25);
+}
+.chapter-card:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(26,35,126,0.35)}
+.chapter-card-num{font-size:0.68rem;opacity:0.7;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:0.35rem}
+.chapter-card-title{font-size:0.95rem;font-weight:700;margin-bottom:0.3rem}
+.chapter-card-desc{font-size:0.72rem;opacity:0.75;line-height:1.5}
+
+/* ── FOOTER ── */
+.site-footer{
+  margin-left:var(--sidebar-w);
+  background:linear-gradient(135deg,rgba(18,36,237,0.575),rgba(40,53,147,0.75)),
+             url('back1.png') center/cover no-repeat;
+  color:white;padding:2.5rem 2rem;
+  box-sizing:border-box;
+}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:2rem;max-width:900px}
+.footer-brand h3{font-size:1rem;font-weight:700;margin-bottom:0.5rem}
+.footer-brand p{font-size:0.75rem;opacity:0.7;line-height:1.7;max-width:220px}
+.footer-col h4{font-size:0.75rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;opacity:0.6;margin-bottom:0.75rem}
+.footer-col a{display:block;font-size:0.78rem;opacity:0.75;margin-bottom:0.4rem;color:white;text-decoration:none;cursor:pointer}
+.footer-col a:hover{opacity:1}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.1);margin-top:1.5rem;padding-top:1rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem}
+.footer-bottom p{font-size:0.72rem;opacity:0.6}
+.footer-socials{display:flex;gap:0.5rem}
+.footer-socials a{
+  width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,0.3);
+  display:flex;align-items:center;justify-content:center;
+  color:white;text-decoration:none;font-size:0.65rem;font-weight:700;transition:all 0.2s;
+}
+.footer-socials a:hover{background:rgba(255,255,255,0.2)}
+
+/* ── MOBILE OVERLAY ── */
+.sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:150}
+@media(max-width:768px){
+  :root{--sidebar-w:0px}
+  .sidebar{left:-280px;width:280px;transition:left 0.3s;z-index:250;box-shadow:none;}
+  .sidebar.open{left:0;box-shadow:4px 0 20px rgba(0,0,0,0.2)}
+  .sidebar-overlay.open{display:block}
+  .hamburger-btn{display:flex}
+  .main{margin-left:0;padding:1.25rem 1rem 3rem;}
+  .site-footer{margin-left:0}
+  .title-info-grid{grid-template-columns:1fr 1fr}
+  .title-info-cell:nth-child(2){border-right:none}
+  .title-info-cell:nth-child(3){border-right:1px solid var(--border)}
+  .title-info-cell:nth-child(4){border-bottom:1px solid var(--border)}
+  .title-info-cell:nth-child(5){border-bottom:1px solid var(--border);border-right:none}
+  .title-info-cell:nth-child(6){border-right:none;border-bottom:none}
+  .info-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  #sec-appendices{margin-left:0 !important;margin-top:0 !important;width:100% !important;}
+  #sec-appendices.active{margin-top:0 !important;}
+  #appendix-list{grid-template-columns:1fr !important;width:100% !important;}
+}
+@media(max-width:480px){
+  .title-info-grid{grid-template-columns:1fr}
+  .title-info-cell{border-right:none!important}
+  .footer-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-brand">
+    <svg viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm0 12.5L4 11.18V15l8 4.5 8-4.5v-3.82L12 15.5z"/></svg>
+    OJT E-Portfolio
+  </div>
+  <div style="display:flex;align-items:center;gap:0.75rem">
+    <div class="topbar-socials">
+      
+      <a href="https://www.facebook.com/Sirhc0120" title="Facebook"><img 
+    src="fb.png" 
+    alt="School Seal" 
+    style="width:100%;height:100%;object-fit:contain;border-radius:50%;"
+    onerror="this.style.display='none';this.parentElement.innerHTML='SCHOOL<br/>SEAL'"
+  /></a>
+    </div>
+    <button class="hamburger-btn" id="hamburgerBtn" onclick="toggleSidebar()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</div>
+
+<div class="sidebar-overlay" id="overlay" onclick="closeSidebar()"></div>
+
+<div class="layout">
+
+<!-- ── SIDEBAR ── -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-profile">
+    <div class="profile-avatar"> <img 
+  src="Pphoto.jpg" 
+  alt="Chris D. La Rosa" 
+  style="width:100%;height:100%;object-fit:cover;border-radius:50%;"
+  onerror="this.style.display='none';this.parentElement.innerHTML='CD'"
+/></div>
+    <div class="profile-name">Chris D. La Rosa</div>
+    <div class="profile-role">Web Developer / OJT Student</div>
+  </div>
+
+  <div class="sidebar-label">E-Portfolio Contents</div>
+  <nav class="sidebar-nav">
+
+    <div class="nav-item">
+      <div class="nav-link active" id="nl-title" onclick="goTo('title')">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+        Title Page
+      </div>
+    </div>
+
+    <div class="nav-item">
+      <div class="nav-link" id="nl-intro" onclick="toggleSub('sub-intro','nl-intro');goTo('intro')">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+        I. Introduction
+        <svg class="chevron" viewBox="0 0 24 24" fill="currentColor"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+      </div>
+      <div class="subnav" id="sub-intro">
+        <div class="subnav-link" onclick="goTo('intro-importance')">A. Importance of Internship</div>
+        <div class="subnav-link" onclick="goTo('intro-objectives')">B. Objectives of Internship</div>
+        <div class="subnav-link" onclick="goTo('intro-time')">C. Time and Place</div>
+      </div>
+    </div>
+
+    <div class="nav-item">
+      <div class="nav-link" id="nl-company" onclick="toggleSub('sub-company','nl-company');goTo('company')">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z"/></svg>
+        II. Company Profile
+        <svg class="chevron" viewBox="0 0 24 24" fill="currentColor"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+      </div>
+      <div class="subnav" id="sub-company">
+        <div class="subnav-link" onclick="goTo('company-nature')">A. Nature of the Agency</div>
+        <div class="subnav-link" onclick="goTo('company-mission')">B. Mission/Vision/Goal Statement</div>
+        <div class="subnav-link" onclick="goTo('company-history')">C. History/Background</div>
+        <div class="subnav-link" onclick="goTo('company-org')">D. Organizational Structure</div>
+      </div>
+    </div>
+
+    <div class="nav-item">
+      <div class="nav-link" id="nl-work" onclick="toggleSub('sub-work','nl-work');goTo('work')">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 6h-2.18c.07-.44.18-.88.18-1.33C18 2.54 15.6.33 12.76.33c-1.43 0-2.67.5-3.67 1.33L12 4.67l2.91-2.91c.58-.58 1.33-.91 2.09-.91 1.66 0 3 1.34 3 3 0 .45-.11.89-.18 1.33h-2.18L12 9 6.36 6H4.18C4.11 5.56 4 5.12 4 4.67 4 3 5.34 1.67 7 1.67c.76 0 1.51.33 2.09.91L12 5.49l-2.91-2.91C8.5 1.97 7.26 1.47 5.83 1.47 3 1.47.6 3.68.6 6.48c0 .45.11.89.18 1.33H-.33L4 17h.67L6 19h12l1.33-2H20l4.33-10H20.33z"/></svg>
+        III. Work Experiences
+        <svg class="chevron" viewBox="0 0 24 24" fill="currentColor"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+      </div>
+      <div class="subnav" id="sub-work">
+        <div class="subnav-link" onclick="goTo('work-weekly')">A. Weekly Accomplishment Report</div>
+        <div class="subnav-link" onclick="goTo('work-dtr')">B. Daily Time Record</div>
+        <div class="subnav-link" onclick="goTo('work-progress')">C. Internship Progress Report</div>
+        <div class="subnav-link" onclick="goTo('work-analysis')">D. Internship Analysis Report</div>
+      </div>
+    </div>
+
+    <div class="nav-item">
+      <div class="nav-link" id="nl-assessment" onclick="goTo('assessment')">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+        IV. Assessment
+      </div>
+    </div>
+
+    <div class="nav-item">
+      <div class="nav-link" id="nl-appendices" onclick="goTo('appendices')">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+        Appendices
+      </div>
+    </div>
+
+  </nav>
+
+  <div class="sidebar-footer">
+    <strong>SPMO</strong>
+    January – May 2026
+  </div>
+</aside>
+
+<!-- ── MAIN ── -->
+<main class="main">
+
+<!-- ════════════════ TITLE PAGE ════════════════ -->
+<div class="content-section active" id="sec-title">
+
+  <!-- Title Banner -->
+  <div class="title-card">
+    <div class="title-banner">
+      <div class="title-logos">
+        <div class="logo-circle">
+  <img 
+    src="omlogo.jpg" 
+    alt="School Seal" 
+    style="width:100%;height:100%;object-fit:contain;border-radius:50%;"
+    onerror="this.style.display='none';this.parentElement.innerHTML='SCHOOL<br/>SEAL'"
+  />
+</div>
+<div class="logo-circle">
+  <img 
+    src="cast.png" 
+    alt="CAST Logo" 
+    style="width:100%;height:100%;object-fit:contain;border-radius:50%;"
+    onerror="this.style.display='none';this.parentElement.innerHTML='CAST<br/>LOGO'"
+  />
+</div>
+        
+      </div>
+      <div class="title-banner-text">
+        <p>College of Arts, Science, and Technology</p>
+      </div>
+    </div>
+    <div class="title-info-grid">
+      <div class="title-info-cell">
+        <div class="info-cell-label">Student Name:</div>
+        <div class="info-cell-value">Chris D. La Rosa</div>
+      </div>
+      <div class="title-info-cell">
+        <div class="info-cell-label">Student ID:</div>
+        <div class="info-cell-value">MA22-IT-02685</div>
+      </div>
+      <div class="title-info-cell">
+        <div class="info-cell-label">Course & Year:</div>
+        <div class="info-cell-value">Bachelor of Science in Information Technology, 4th Year</div>
+      </div>
+      <div class="title-info-cell">
+        <div class="info-cell-label">Internship Period:</div>
+        <div class="info-cell-value">January 28, 2026 – May 07, 2026</div>
+      </div>
+      <div class="title-info-cell">
+        <div class="info-cell-label">Host Company:</div>
+        <div class="info-cell-value">Supply and Property Management Office</div>
+      </div>
+      <div class="title-info-cell">
+        <div class="info-cell-label">Adviser:</div>
+        <div class="info-cell-value">Ailen B. Garcia</div>
+      </div>
+    </div>
+
+    <!-- Terminal Animation -->
+    <div style="padding:1.25rem 1.5rem;background:#f4f5f7;border-top:1px solid var(--border)">
+      <div class="terminal-block" id="terminalBlock">
+        <div style="padding-top:1.1rem">
+          <span class="terminal-prompt">student@omsc-terminal</span> <span style="color:#8b949e">~ /ojt-profile</span><br/>
+          <span class="terminal-prompt">$</span> <span class="terminal-cmd">./load-student-profile.sh</span><br/>
+          <span style="color:#3fb950" id="term-loading">Loading student profile... ▌</span>
+        </div>
+        <div id="term-output" style="display:none;margin-top:0.35rem">
+          <div><span class="terminal-key">Name:</span> <span class="terminal-val">Chris D. La Rosa</span></div>
+          <div><span class="terminal-key">Student ID:</span> <span class="terminal-val">MA22-IT-02685</span></div>
+          <div><span class="terminal-key">Course:</span> <span class="terminal-val">Bachelor of Science in Information Technology</span></div>
+          <div><span class="terminal-key">Year:</span> <span class="terminal-val-yellow">4th Year</span></div>
+          <div><span class="terminal-key">Internship Period:</span> <span class="terminal-val">January 28, 2026 – May 07, 2026</span></div>
+          <div><span class="terminal-key">Host Company:</span> <span class="terminal-val-yellow">Supply and Property Management Office</span></div>
+          <div><span class="terminal-key">Adviser:</span> <span class="terminal-val">Ailen B. Garcia</span></div>
+          <div style="margin-top:0.35rem"><span class="terminal-val-green">Profile loaded successfully. Ready for documentation.</span></div>
+          <div><span class="terminal-prompt">$</span> <span class="terminal-cursor"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chapter Navigation Cards -->
+  <div class="chapter-cards">
+    <div class="chapter-card" onclick="goTo('intro')">
+      <div class="chapter-card-num">Chapter I</div>
+      <div class="chapter-card-title">Introduction</div>
+      <div class="chapter-card-desc">Overview of internship importance, objectives, and setting</div>
+    </div>
+    <div class="chapter-card" onclick="goTo('company')">
+      <div class="chapter-card-num">Chapter II</div>
+      <div class="chapter-card-title">Company Profile</div>
+      <div class="chapter-card-desc">Details about the host company, its mission, and structure</div>
+    </div>
+    <div class="chapter-card" onclick="goTo('work')">
+      <div class="chapter-card-num">Chapter III</div>
+      <div class="chapter-card-title">Work Experiences</div>
+      <div class="chapter-card-desc">Weekly reports, time records, and project documentation</div>
+    </div>
+    <div class="chapter-card" onclick="goTo('assessment')">
+      <div class="chapter-card-num">Chapter IV</div>
+      <div class="chapter-card-title">Assessment</div>
+      <div class="chapter-card-desc">Evaluation forms and internship performance assessment</div>
+    </div>
+    <div class="chapter-card" onclick="goTo('appendices')" style="background:linear-gradient(135deg,#37474f,#546e7a)">
+      <div class="chapter-card-num">Appendices</div>
+      <div class="chapter-card-title">Supporting Documents</div>
+      <div class="chapter-card-desc">Certificates, letters, and official OJT documents</div>
+    </div>
+  </div>
+
+  <!-- Table of Contents -->
+  <div class="toc-card">
+    <div class="card-heading">
+      <div class="card-heading-icon">
+        <svg viewBox="0 0 24 24"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/></svg>
+      </div>
+      <h2>Table of Contents</h2>
+    </div>
+    <ul class="toc-list">
+      <li><div class="toc-main" onclick="goTo('title')">Title Page<span class="toc-dots"></span></div></li>
+      <li><div class="toc-main" onclick="goTo('title')">Table of Contents<span class="toc-dots"></span></div></li>
+      <li><div class="toc-main" onclick="goTo('acknowledgment')">Acknowledgment<span class="toc-dots"></span></div></li>
+      <li><div class="toc-main" onclick="goTo('prayer')">Student Trainee Prayer<span class="toc-dots"></span></div></li>
+      <li><div class="toc-main" onclick="goTo('philosophy')">Personal Philosophy<span class="toc-dots"></span></div></li>
+      <li><div class="toc-main" onclick="goTo('career')">Career Plan<span class="toc-dots"></span></div></li>
+      <li>
+        <div class="toc-main toc-chapter" onclick="goTo('intro')">Chapter I: Introduction<span class="toc-dots"></span></div>
+        <ul class="toc-sub-list">
+          <li><div class="toc-sub" onclick="goTo('intro-importance')">A. Importance of Internship<span class="toc-dots"></span></div></li>
+          <li><div class="toc-sub" onclick="goTo('intro-objectives')">B. Objectives of Internship<span class="toc-dots"></span></div></li>
+          <li><div class="toc-sub" onclick="goTo('intro-time')">C. Time and Place<span class="toc-dots"></span></div></li>
+        </ul>
+      </li>
+      <li>
+        <div class="toc-main toc-chapter" onclick="goTo('company')">Chapter II: Company Profile<span class="toc-dots"></span></div>
+        <ul class="toc-sub-list">
+          <li><div class="toc-sub" onclick="goTo('company-nature')">A. Nature of the Agency<span class="toc-dots"></span></div></li>
+          <li><div class="toc-sub" onclick="goTo('company-mission')">B. Mission/Vision/Goal Statement<span class="toc-dots"></span></div></li>
+          <li><div class="toc-sub" onclick="goTo('company-history')">C. History/Background of the Agency/Office<span class="toc-dots"></span></div></li>
+          <li><div class="toc-sub" onclick="goTo('company-org')">D. Organizational Structure<span class="toc-dots"></span></div></li>
+        </ul>
+      </li>
+      <li>
+        <div class="toc-main toc-chapter" onclick="goTo('work')">Chapter III: Work Experiences<span class="toc-dots"></span></div>
+        <ul class="toc-sub-list">
+          <li><div class="toc-sub" onclick="goTo('work-weekly')">A. Weekly Accomplishment Report<span class="toc-dots"></span></div></li>
+          <li><div class="toc-sub" onclick="goTo('work-dtr')">B. Daily Time Record<span class="toc-dots"></span></div></li>
+          <li><div class="toc-sub" onclick="goTo('work-progress')">C. Internship Progress Report<span class="toc-dots"></span></div></li>
+          <li><div class="toc-sub" onclick="goTo('work-analysis')">D. Internship Analysis Report<span class="toc-dots"></span></div></li>
+        </ul>
+      </li>
+      <li>
+        <div class="toc-main toc-chapter" onclick="goTo('assessment')">Chapter IV: Assessment of the Practicum Program<span class="toc-dots"></span></div>
+        <ul class="toc-sub-list">
+          <li><div class="toc-sub" onclick="goTo('assessment')">A. Student Internship Evaluation Form<span class="toc-dots"></span></div></li>
+        </ul>
+      </li>
+      <li>
+        <div class="toc-main toc-chapter" onclick="goTo('appendices')">Appendices<span class="toc-dots"></span></div>
+        <ul class="toc-sub-list">
+          <li><div class="toc-sub" onclick="goTo('appendices')">Appendix A: Evaluation Form<span class="toc-dots"></span></div></li>
+          <li><div class="toc-sub" onclick="goTo('appendices')">Appendix B: Photocopy Registration Form<span class="toc-dots"></span></div></li>
+          <li><div class="toc-sub" onclick="goTo('appendices')">Appendix C: Photocopy Validated ID<span class="toc-dots"></span></div></li>
+          <li><div class="toc-sub" onclick="goTo('appendices')">Appendix D: Parent's Consent<span class="toc-dots"></span></div></li>
+          <li><div class="toc-sub" onclick="goTo('appendices')">Appendix E: Medical Certificate<span class="toc-dots"></span></div></li>
+          <li><div class="toc-sub" onclick="goTo('appendices')">Appendix F: Certificate of Good Moral Character<span class="toc-dots"></span></div></li>
+          <li><div class="toc-sub" onclick="goTo('appendices')">Appendix G: Application Letter<span class="toc-dots"></span></div></li>
+          <li><div class="toc-sub" onclick="goTo('appendices')">Appendix H: Endorsement Letter<span class="toc-dots"></span></div></li>
+          <li><div class="toc-sub" onclick="goTo('appendices')">Appendix I: Memorandum of Agreement<span class="toc-dots"></span></div></li>
+          <li><div class="toc-sub" onclick="goTo('appendices')">Appendix J: Daily Time Record (Time Card)<span class="toc-dots"></span></div></li>
+          <li><div class="toc-sub" onclick="goTo('appendices')">Appendix K: Certificate of Completion<span class="toc-dots"></span></div></li>
+          <li><div class="toc-sub" onclick="goTo('appendices')">Appendix L: Certificate of Clearance<span class="toc-dots"></span></div></li>
+          <li><div class="toc-sub" onclick="goTo('appendices')">Appendix M: Pictures during Pre-service Seminar<span class="toc-dots"></span></div></li>
+          <li><div class="toc-sub" onclick="goTo('appendices')">Appendix N: Pictures during Office Works<span class="toc-dots"></span></div></li>
+          <li><div class="toc-sub" onclick="goTo('appendices')">Appendix O: Code of Ethics for CAST Student Internship<span class="toc-dots"></span></div></li>
+          <li><div class="toc-sub" onclick="goTo('appendices')">Appendix P: Curriculum Vitae<span class="toc-dots"></span></div></li>
+          <li><div class="toc-sub" onclick="goTo('appendices')">Appendix Q: On-the-Job Training Portfolio Evaluation Form<span class="toc-dots"></span></div></li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Acknowledgment -->
+  <div class="section-card" id="acknowledgment">
+    <div class="card-heading">
+      <div class="card-heading-icon" style="background:#2e7d32">
+        <svg viewBox="0 0 24 24" fill="white"><path d="M11 17h2v-6h-2v6zm1-15C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zM11 9h2V7h-2v2z"/></svg>
+      </div>
+      <h2>Acknowledgment</h2>
+    </div>
+    <p class="body">I would like to express my heartfelt thanks to everyone who supported me throughout my On-the-Job Training journey.</p>
+    <p class="body">To our OJT coordinator, <strong>Ailen B. Garcia</strong>, thank you for your guidance, encouragement, and constant support.</p>
+    <p class="body">To SPMO, especially to our supervisors and mentors — thank you for sharing your knowledge, mentorship, and valuable life lessons.</p>
+    <p class="body">To my fellow interns — thank you for the teamwork, support, and fun moments we shared.</p>
+    <p class="body">To <strong>my family</strong>, thank you for your love, support, and motivation throughout this experience.</p>
+    <p class="body">And most of all, to <strong>Almighty God</strong>, thank you for the strength, wisdom, and guidance in completing this training.</p>
+    <p class="body"><em>I will carry the lessons and memories from this journey into my future career.</em></p>
+  </div>
+
+  <!-- Student Trainee Prayer -->
+  <div class="section-card" id="prayer">
+    <div class="card-heading">
+      <div class="card-heading-icon" style="background:#6a1b9a">
+        <svg viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+      </div>
+      <h2>Student Trainee Prayer</h2>
+    </div>
+    <div class="prayer-card">
+      <div class="quote-mark">"</div>
+      <p><strong>Dear Heavenly Father,</strong></p>
+<p>Thank You for the gift of this On-the-Job Training at the Supply and Property Management Office. As I sat before the computer each day — encoding data records, updating property inventories, and documenting equipment — I felt Your presence guiding my hands and steadying my focus. Every entry I made, every record I filed, was a small act of diligence that You helped me complete with care and accuracy.</p>
+<p>Thank You for the patience You granted me when the work was repetitive, and for the sharp mind You gave me to spot errors and correct them. Thank You for the supervisors and colleagues who taught me the value of order, accountability, and precision in managing government property and supplies. Through their guidance and Your grace, I learned that even the smallest task done faithfully carries great worth.</p>
+<p>Lord, I thank You that my OJT was completed successfully — not by my strength alone, but because You walked with me every step of the way. I pray that the skills and values I have gained here — honesty, accuracy, and a servant's heart — will follow me throughout my career and beyond. May I always handle every responsibility entrusted to me with the same dedication I brought to this office.</p>
+<p>To You be all the glory for this achievement.</p>
+<div class="amen">Amen.</div>
+    </div>
+  </div>
+
+  <!-- Personal Philosophy -->
+  <div class="section-card" id="philosophy">
+    <div class="card-heading">
+      <div class="card-heading-icon" style="background:#0277bd">
+        <svg viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+      </div>
+      <h2>Personal Philosophy</h2>
+    </div>
+    <div class="highlight">
+      <div class="quote-mark">"</div>
+      <p>"Data is the foundation of good governance — and I am here to help build it."</p>
+    </div>
+    <p class="body">I believe that every piece of data recorded, every item catalogued, and every property accounted for is a small but meaningful contribution to a bigger system that serves the public. During my time at the Supply and Property Management Office, I came to understand that behind every government transaction is a record — and that record matters.</p>
+    <p class="body">For me, purpose is found not only in grand achievements but in the quiet, careful work of doing things right. Encoding a data record accurately, tracking equipment properly, maintaining an organized inventory — these may seem like simple tasks, but they reflect a deeper value: that the people we serve deserve nothing less than our full attention and honesty.</p>
+    <p class="body">I also believe that learning never stops. Every new system I encountered, every process I was taught, and every mistake I corrected during this internship added something to who I am becoming as a professional. Growth, for me, is not about speed — it is about depth and integrity.</p>
+    <p class="body">I carry this philosophy forward: that whether I am writing a line of code or entering a line of data, I will do it with care, with purpose, and with the people it ultimately serves in mind.</p>
+  </div>
+
+  <!-- Career Plan -->
+  <div class="section-card" id="career">
+    <div class="card-heading">
+      <div class="card-heading-icon" style="background:#e65100">
+        <svg viewBox="0 0 24 24" fill="white"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+      </div>
+      <h2>Career Plan</h2>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-num">1</div>
+        <div class="tl-title">Immediate Goals (0–12 Months)</div>
+        <ul class="tl-list">
+          <li>Secure a job that fits my interest in web development after graduation from OMSC College of Arts, Sciences, and Technology</li>
+          <li>Target entry-level roles such as junior web developer, front-end developer, or IT support technician in a company or government office</li>
+          <li>Research and study modern web development technologies and frameworks that will strengthen my skills and increase my employability</li>
+          <li>Continue building and improving my personal portfolio website to showcase projects I developed during my studies and OJT</li>
+          <li>Apply the discipline, accuracy, and work ethic I developed during my OJT at SPMO into my first professional role</li>
+          <li>Explore freelance web development opportunities in Occidental Mindoro to gain real-world project experience while job hunting</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <div class="tl-num">2</div>
+        <div class="tl-title">Skill Development Focus</div>
+        <ul class="tl-list">
+          <li>Deepen my knowledge of HTML, CSS, JavaScript, and PHP — the core technologies I used during my BS Information Technology program</li>
+          <li>Study and practice modern frameworks such as Laravel, React, and Node.js to expand my full-stack development capabilities</li>
+          <li>Improve my database management skills in MySQL which I applied during my coursework and OJT encoding tasks</li>
+          <li>Learn UI/UX design principles to complement my web development skills and produce better user experiences</li>
+          <li>Take online certifications in web development or IT-related fields to strengthen my professional credentials</li>
+          <li>Remain active in developer communities such as GitHub and Stack Overflow to stay updated with industry trends</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <div class="tl-num">3</div>
+        <div class="tl-title">Long-Term Vision</div>
+        <ul class="tl-list">
+          <li>Grow into a full-stack web developer capable of building complete and functional web systems from front-end to back-end</li>
+          <li>Contribute to the technological development of Occidental Mindoro by creating digital solutions for local government offices and institutions like OMSC</li>
+          <li>Build web-based systems that help government offices like the SPMO manage property records and equipment tracking more efficiently</li>
+          <li>Give back to my community by sharing my IT skills and knowledge with fellow students and young professionals in Occidental Mindoro</li>
+          <li>Balance career growth with meaningful impact — using technology not just for personal advancement but to serve the people around me</li>
+        </ul>
+      </div>
+    </div>
+    <div class="section-subtitle">Personal Commitment</div>
+    <p class="body">My experience at the Supply and Property Management Office has deepened my commitment to doing every task with accuracy, honesty, and a sense of responsibility. I have seen firsthand how a single misrecorded entry or a misplaced equipment request can affect an entire office's operations — and that taught me to take even the smallest tasks seriously.</p>
+    <p class="body">I am committed to carrying the discipline and work ethic I developed at the SPMO into my future career. Whether I end up in an IT role, a government office, or the private sector, I will always approach my responsibilities the way I approached encoding data records and processing equipment requests — carefully, thoroughly, and with the people I serve in mind.</p>
+  </div>
+
+</div><!-- end title section -->
+
+<!-- ════════════════ INTRODUCTION ════════════════ -->
+<div class="content-section" id="sec-intro">
+  <div class="section-card">
+    <div class="section-title">Chapter I: Introduction</div>
+    <div id="intro-importance"></div>
+    <div class="section-subtitle">A. Importance of Internship</div>
+    <p class="body">The On-the-Job Training (OJT) program is an essential part of the Bachelor of Science in Information Technology curriculum. It bridges the gap between academic learning and the real-world demands of the IT industry. Through this program, students like me gain firsthand experience in a professional work environment, applying theories and skills learned in school to actual job situations.</p>
+    <p class="body">Internship is important not only for skill development but also for building professional networks, developing workplace etiquette, and gaining a realistic understanding of career paths in the technology field. It is an opportunity to grow as both a professional and an individual.</p>
+
+    <div id="intro-objectives"></div>
+    <div class="section-subtitle">B. Objectives of Internship</div>
+    <p class="body">The primary objectives of this OJT program are:</p>
+    <ul class="tl-list" style="padding-left:1rem;margin-bottom:1rem">
+      <li>To apply theoretical knowledge and skills in a real-world working environment</li>
+      <li>To develop professional work ethics, discipline, and responsibility</li>
+      <li>To enhance technical competencies in web development and related technologies</li>
+      <li>To understand how a government or private IT office operates and delivers services</li>
+      <li>To build confidence and prepare for future employment in the IT industry</li>
+      <li>To complete the required 486 hours of on-the-job training as part of the academic requirement</li>
+    </ul>
+
+    <div id="intro-time"></div>
+    <div class="section-subtitle">C. Time and Place</div>
+    <div class="info-grid">
+      <div class="info-box">
+        <h4>Internship Period</h4>
+        <p>January 28, 2026 – May 07, 2026<br/>Approximately 486 Training Hours</p>
+      </div>
+      <div class="info-box">
+        <h4>Host Company / Agency</h4>
+        <p>Supply and Property Management Office<br/>Official Host Organization</p>
+      </div>
+      <div class="info-box">
+        <h4>School</h4>
+        <p>College of Arts, Science, and Technology<br/>BS Information Technology – 4th Year</p>
+      </div>
+      <div class="info-box">
+        <h4>OJT Adviser</h4>
+        <p>Ailen B. Garcia<br/>OJT Coordinator / Adviser</p>
+      </div>
+    </div>
+
+    <div class="section-subtitle">Personal Information</div>
+    <div class="section-card" style="background:#f9fafb;box-shadow:none;border:1px solid var(--border);padding:1rem">
+      <table class="detail-table">
+        <tr><td>Full Name</td><td>Chris D. La Rosa</td></tr>
+        <tr><td>Student ID</td><td>MA22-IT-02685</td></tr>
+        <tr><td>Course & Year</td><td>BS Information Technology, 4th Year</td></tr>
+        <tr><td>Specialization</td><td>Web Development / Graphic Designer</td></tr>
+        <tr><td>OJT Adviser</td><td>Ailen B. Garcia</td></tr>
+        <tr><td>Host Company</td><td>Supply and Management Office</td></tr>
+      </table>
+    </div>
+
+    <div class="section-subtitle">Technical Skills</div>
+    <div class="tags">
+      <span class="tag tag-blue">HTML</span><span class="tag tag-blue">CSS</span>
+      <span class="tag tag-blue">JavaScript</span><span class="tag tag-blue">PHP</span>
+      <span class="tag tag-blue">MySQL</span>
+     
+      <span class="tag tag-gray">REST APIs</span><span class="tag tag-gray">Figma</span>
+      <span class="tag tag-gray">VS Code</span><span class="tag tag-gray">XAMPP</span>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ COMPANY PROFILE ════════════════ -->
+<div class="content-section" id="sec-company">
+  <div class="section-card">
+    <div class="section-title">Chapter II: Company Profile</div>
+    <div class="company-header">
+      <div class="company-logo">SP</div>
+      <div>
+        <div class="company-name-big">Supply and Property Management Office</div>
+        <div class="company-meta">Government Agency / Occidental Mindoro State College · Philippines</div>
+        <div class="tags" style="margin-top:0.5rem">
+          <span class="tag tag-gray">Equipment Supply Services</span>
+          <span class="tag tag-gray">Government Agency</span>
+          <span class="tag tag-gray">Public Service</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="company-nature"></div>
+    <div class="section-subtitle">A. Nature of the Agency</div>
+    <p class="body">The Supply and Property Management Office (SPMO) is the central supply office of Occidental Mindoro State College (OMSC). It serves as the main receiving and distribution hub for all government-issued equipment and supplies delivered to the institution. Every piece of equipment that comes from the government passes through the SPMO before it reaches any office across all OMSC campuses.</p>
+    <p class="body">The office is responsible for managing, recording, and safeguarding all properties and equipment belonging to the college. It ensures that every item is properly documented, accounted for, and distributed to the correct requesting office. All departments and offices within OMSC rely on the SPMO whenever they need supplies, furniture, equipment, or any other government-issued property to carry out their operations.</p>
+    <p class="body">As an OJT student assigned to the SPMO, my primary role was to assist in fulfilling equipment requests from various offices across the campus. This involved encoding and updating property records, processing request forms, monitoring the status of equipment releases, and ensuring that the correct items were delivered to the offices that needed them. Through this work, I gained a firsthand understanding of how government property management operates and how important accurate record-keeping is to the smooth functioning of a public institution like OMSC.</p>
+    <div id="company-mission"></div>
+    <div class="section-subtitle">B. Mission / Vision / Goal Statement</div>
+    <div class="info-grid">
+      <div class="info-box">
+        <h4>Vision</h4>
+        <p>A premier higher education institution that develops globally competitive, locally responsive, innovative professionals, and life-long learners.</p>
+      </div>
+      <div class="info-box">
+        <h4>Mission</h4>
+        <p>OMSC is committed to produce intellectual and human capital by developing excellent graduates through outcomes-based instruction, relevant research, responsive technical advisory services, community engagement, and sustainable production.</p>
+      </div>
+    </div>
+    <div class="info-box" style="margin-top:1rem">
+      <h4>Goals & Objectives</h4>
+      <p>1. To continually increase access to quality education.</p>
+      <p>2. To ensure a high completion rate of students admitted in respective programs.</p>
+      <p>3. To improve the adequacy of facilities and infrastructure that is in line with specified regulations and requirements.</p>
+      <p>4. To progressively increase internal research funding and dissemination of research findings that positively impact communities.</p>
+      <p>5. To improve recruitment of qualified staff and continuously enhance their skills, expertise, and competency.</p>
+      <p>6. To attain student satisfaction.</p>
+      <p>7. To achieve set of performance targets.</p>
+    </div>
+
+    <div id="company-history"></div>
+    <div class="section-subtitle">C. History / Background of the Agency/Office</div>
+    <p class="body">Occidental Mindoro State College was established in 1966 as a Barrio High School, chartered as Occidental Mindoro National College on June 24, 1983, by virtue of Batas Pambansa Bilang 531. It was renamed as Occidental Mindoro State College on July 27, 2009, by virtue of Republic Act 9747, and finally, upon the recommendation of the Commission on Higher Education, OMSC shall be converted into Occidental Mindoro State University, by virtue of Republic Act 11587.</p>
+    <p class="body">The OMSC Main, the seat of the administration that sits on 8.7 hectares of land in Labangan, San Jose, caters the highest population of students with a total of 10,150. It serves as the home of six Colleges offering 20 undergraduate programs, and three (3) graduate programs: College of Arts, Sciences, and Technology, College of Business Administration and Management, College of Criminal Justice Education, College of Engineering, School of Architecture, and School of Hospitality Management. The campus takes pride in its commendable performance in board examinations, particularly highlighting the Social Work program as a Top Performing School in its Licensure Examination.</p>
+    <p class="body">Within this growing institution, the Supply and Property Management Office (SPMO) serves as the central office responsible for managing, recording, and distributing all government-issued properties and equipment across all OMSC campuses. As the college expanded its campuses, departments, and programs over the years, the SPMO became an essential part of the institution's administrative operations — ensuring that every piece of equipment received from the government is properly documented, accounted for, and delivered to the correct requesting office across all campuses including Sablayan, Rizal, and Mamburao.</p>
+    <p class="body">Today, the SPMO continues to serve all offices and departments across OMSC by processing RIS requests, conducting inventory checks, facilitating off-campus equipment deliveries, and ensuring full compliance with Commission on Audit (COA) regulations that require strict documentation and tracking of all public property entrusted to government institutions.</p>
+
+    <div id="company-org"></div>
+    <div class="section-subtitle">D. Organizational Structure</div>
+    <p class="body">The organizational structure of SPMO follows a hierarchical arrangement with the Office Head at the top, supported by division heads overseeing specific departments including IT Operations, Systems Development, Network Administration, and Administrative Services.</p>
+    <div class="info-box" style="margin-top:0.75rem">
+      <h4>Department Assignment</h4>
+<p>During my OJT, I was assigned to the Supply and Property Management Office where I took on several key responsibilities. I was tasked to present and demonstrate a system I developed for the digital counting and recording of equipment — replacing the manual counting process previously used by the office. While the system was well-received, we continued refining and improving it throughout my internship to better fit the office's needs.</p>
+<p>Aside from the system presentation, I was also assigned to physically arrange and organize the equipment inside the stockroom. Through this hands-on task, I learned how RIS (Requisition and Issue Slip) numbers are assigned to specific equipment, which gave me a deeper understanding of how each item is tracked and identified within the office's inventory system.</p>
+<p>I was also trained in the full process of equipment request and release — from how an office submits a request, to how the SPMO processes and approves it, to how the equipment is officially released and recorded. This experience gave me a clear understanding of the entire workflow that the system I developed was designed to support.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ WORK EXPERIENCES ════════════════ -->
+<div class="content-section" id="sec-work">
+  <div class="section-card" style="background:linear-gradient(135deg,var(--navy),var(--blue));color:white;margin-bottom:1rem">
+    <div style="font-size:0.72rem;letter-spacing:2px;text-transform:uppercase;opacity:0.75;margin-bottom:0.35rem">Chapter III</div>
+    <div style="font-size:1.5rem;font-weight:800;margin-bottom:0.3rem">Work Experience</div>
+    <div style="font-size:0.85rem;opacity:0.75">Practical Application and Professional Development</div>
+  </div>
+
+  <!-- A. Weekly Report -->
+  <div class="section-card">
+    <div class="section-title" id="work-weekly">A. Weekly Accomplishment Report</div>
+    <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:1.25rem">
+      <label style="font-size:0.8rem;font-weight:600;color:var(--navy)">Select Week:</label>
+      <select id="weekSelect" onchange="showWeek(parseInt(this.value))" style="padding:0.45rem 0.75rem;border:1px solid var(--border);border-radius:8px;font-size:0.8rem;font-family:inherit;color:var(--text);background:white;cursor:pointer;min-width:260px"></select>
+    </div>
+    <div id="weekDisplay"></div>
+  </div>
+
+  <!-- B. Daily Time Record -->
+  <div class="section-card">
+    <div class="section-title" id="work-dtr">B. Daily Time Record</div>
+    <p class="body" style="margin-bottom:1rem">Complete record of internship activities, meetings, and tasks with corresponding hours.</p>
+
+    <!-- Filters -->
+    <div style="display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center;margin-bottom:1rem;padding:0.85rem 1rem;background:#f9fafb;border-radius:8px;border:1px solid var(--border)">
+      <div style="display:flex;align-items:center;gap:0.5rem">
+        <label style="font-size:0.75rem;font-weight:600;color:var(--navy);white-space:nowrap">Filter by Month:</label>
+        <select id="dtrMonthFilter" onchange="filterDTR()" style="padding:0.4rem 0.65rem;border:1px solid var(--border);border-radius:6px;font-size:0.78rem;font-family:inherit;color:var(--text);background:white;cursor:pointer">
+          <option value="">All Months</option>
+          <option value="January">January</option>
+          <option value="February">February</option>
+          <option value="March">March</option>
+          <option value="April">April</option>
+          <option value="May">May</option>
+        </select>
+      </div>
+      <div style="display:flex;align-items:center;gap:0.5rem">
+        <label style="font-size:0.75rem;font-weight:600;color:var(--navy);white-space:nowrap">Filter by Type:</label>
+        <select id="dtrTypeFilter" onchange="filterDTR()" style="padding:0.4rem 0.65rem;border:1px solid var(--border);border-radius:6px;font-size:0.78rem;font-family:inherit;color:var(--text);background:white;cursor:pointer">
+          <option value="">All Types</option>
+          <option value="Activity">Activity</option>
+          <option value="Meeting">Meeting</option>
+        </select>
+      </div>
+      <button onclick="clearDTRFilters()" style="padding:0.4rem 0.9rem;border:1px solid var(--border);border-radius:6px;font-size:0.78rem;font-family:inherit;background:white;color:var(--muted);cursor:pointer;display:flex;align-items:center;gap:0.35rem">↻ Clear Filters</button>
+      <span id="dtrCount" style="font-size:0.75rem;color:var(--muted);margin-left:auto"></span>
+    </div>
+
+    <div style="overflow-x:auto">
+      <table class="eval-table" style="font-size:0.78rem">
+        <thead>
+          <tr>
+            <th style="width:110px">Date</th>
+            <th>Description</th>
+            <th style="width:110px">Type</th>
+            <th style="width:70px;text-align:center">Hours</th>
+          </tr>
+        </thead>
+        <tbody id="dtrBody"></tbody>
+      </table>
+    </div>
+    <div style="margin-top:0.75rem;padding:0.75rem 1rem;background:#f0f4ff;border:1px solid #c5cae9;border-radius:8px;display:flex;gap:1.5rem;flex-wrap:wrap">
+      <div style="font-size:0.78rem;color:var(--navy)"><strong>Total Hours Required:</strong> 486 hrs</div>
+      <div style="font-size:0.78rem;color:var(--navy)"><strong>Schedule:</strong> Monday – Friday, 8:00 AM – 5:00 PM</div>
+      <div style="font-size:0.78rem;color:var(--navy)" id="dtrTotalHours"></div>
+    </div>
+  </div>
+
+  <!-- C. Progress Report -->
+  <div class="section-card">
+    <div class="section-title" id="work-progress">C. Internship Progress Report</div>
+    <p class="body">My internship progress was consistently monitored through weekly report submissions to my OJT adviser and SPMO supervisor. Key milestones include:</p>
+    <ul class="tl-list" style="padding-left:1rem;margin-bottom:1rem">
+      <li>Successfully completed the initial orientation and familiarization with SPMO office procedures and property records system within the first week</li>
+      <li>Learned and performed RIS requesting, equipment data encoding, and stockroom organization by the 2nd and 3rd week</li>
+      <li>Attended the first staff meeting discussing upcoming equipment delivery and distribution plan by the 4th week</li>
+      <li>Completed first off-campus equipment delivery experience — loading and transporting government equipment to Sablayan OMSC campus by the 6th and 7th week</li>
+      <li>Handled multiple campus deliveries to Rizal and Mamburao OMSC campuses while continuously encoding property records and processing RIS forms from the 8th to 13th week</li>
+      <li>Completed final stockroom inventory count, encoded summary report of all equipment transactions, and received Certificate of Completion and Certificate of Clearance from SPMO by the final week</li>
+    </ul>
+  </div>
+
+  <!-- D. Analysis Report -->
+  <div class="section-card">
+    <div class="section-title" id="work-analysis">D. Internship Analysis Report</div>
+    <p class="body">My OJT experience at the Supply and Property Management Office gave me a deep and practical understanding of how government property management operates. Working in this environment taught me that accuracy, accountability, and proper documentation are not just office procedures — they are responsibilities that directly affect every office and person across all OMSC campuses.</p>
+    <p class="body">Every day at the SPMO involved real and meaningful work — requesting RIS forms, encoding equipment records, organizing the stockroom, and participating in actual off-campus deliveries to Sablayan, Rizal, and Mamburao campuses. These experiences showed me how government property moves from receipt to release, and how every entry in the inventory system carries real consequences if done incorrectly.</p>
+    <p class="body">I also learned the importance of teamwork and coordination. The campus deliveries required careful planning among staff — deciding which equipment goes to which campus, which vehicle to use, and ensuring all delivery receipts and acknowledgment forms are properly signed and encoded afterward. Being part of that process from start to finish was one of the most valuable experiences of my internship.</p>
+    <div class="highlight">
+      <p>"The most significant lesson I learned during this OJT is that government service is built on trust — and that trust is maintained one accurately encoded record, one properly released equipment, and one correctly filed document at a time."</p>
+    </div>
+    <div class="tags">
+      <span class="tag tag-gray">RIS Processing</span>
+      <span class="tag tag-gray">Property Encoding</span>
+      <span class="tag tag-gray">Stockroom Management</span>
+      <span class="tag tag-gray">Equipment Delivery</span>
+      <span class="tag tag-gray">Team Coordination</span>
+      <span class="tag tag-gray">Government Property Management</span>
+      <span class="tag tag-gray">Time Management</span>
+      <span class="tag tag-gray">Attention to Detail</span>
+    </div>
+    <div class="info-grid" style="margin-top:1rem">
+      <div class="info-box">
+        <h4>Challenges Faced</h4>
+        <p>Adapting to the physical demands of stockroom work and off-campus deliveries, maintaining accuracy while encoding large volumes of property records, and understanding the complete RIS process and government property documentation requirements.</p>
+      </div>
+      <div class="info-box">
+        <h4>How I Overcame Them</h4>
+        <p>By closely observing senior SPMO staff, asking questions whenever procedures were unclear, double-checking encoded records before submission, and treating every task — no matter how routine — as an opportunity to learn and improve.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ ASSESSMENT ════════════════ -->
+<div class="content-section" id="sec-assessment">
+  <div class="section-card">
+    <div class="section-title">Chapter IV: Assessment of the Practicum Program</div>
+    <div class="section-subtitle">A. Student Internship Evaluation Form</div>
+    <p class="body">The following is a self-assessment of my performance and competencies developed during the OJT program at SPMO.</p>
+
+    <div class="section-subtitle" style="margin-top:1.5rem">Performance Ratings</div>
+    <div style="margin-top:1rem">
+      <div class="rating-row"><div class="rating-header"><span>Technical Skills (Web Development)</span><span>93%</span></div><div class="rating-bar"><div class="rating-fill" style="width:93%"></div></div></div>
+      <div class="rating-row"><div class="rating-header"><span>Problem Solving & Critical Thinking</span><span>95%</span></div><div class="rating-bar"><div class="rating-fill" style="width:95%"></div></div></div>
+      <div class="rating-row"><div class="rating-header"><span>Communication & Teamwork</span><span>95%</span></div><div class="rating-bar"><div class="rating-fill" style="width:95%"></div></div></div>
+      <div class="rating-row"><div class="rating-header"><span>Time Management & Punctuality</span><span>95%</span></div><div class="rating-bar"><div class="rating-fill" style="width:95%"></div></div></div>
+      <div class="rating-row"><div class="rating-header"><span>Adaptability & Learning</span><span>95%</span></div><div class="rating-bar"><div class="rating-fill" style="width:95%"></div></div></div>
+      <div class="rating-row"><div class="rating-header"><span>Work Ethics & Professionalism</span><span>95%</span></div><div class="rating-bar"><div class="rating-fill" style="width:95%"></div></div></div>
+    </div>
+
+    <div class="section-subtitle">OJT Performance Summary</div>
+    <div style="overflow-x:auto">
+      <table class="eval-table">
+        <thead><tr><th>Criteria</th><th>Rating</th><th>Remarks</th></tr></thead>
+        <tbody>
+          <tr><td>Attendance & Punctuality</td><td><span class="grade">B</span></td><td>Few Absences</td></tr>
+          <tr><td>Quality of Work Output</td><td><span class="grade">A</span></td><td>Consistently meets expectations</td></tr>
+          <tr><td>Initiative & Proactiveness</td><td><span class="grade">B</span></td><td>Shows initiative in assigned tasks</td></tr>
+          <tr><td>Interpersonal Skills</td><td><span class="grade">A</span></td><td>Works well with the team</td></tr>
+          <tr><td>Technical Competency</td><td><span class="grade">A</span></td><td>Strong web development foundation</td></tr>
+          <tr><td>Compliance with Rules</td><td><span class="grade">A</span></td><td>Follows office protocols and guidelines</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-subtitle">Reflection</div>
+    <p class="body">My On-the-Job Training at the Supply and Property Management Office was one of the most grounding experiences of my academic life. It gave me a clear picture of what real government work looks like — not through a screen or a textbook, but through the actual handling of equipment, the encoding of property records, and the daily responsibility of making sure every item goes to where it truly belongs.</p>
+    <p class="body">One of the most memorable parts of my OJT was managing the equipment inside the stockroom — physically organizing, separating, and categorizing each item so that everything had its proper place. At first it seemed like simple work, but over time it taught me something deeper. Just because something fits somewhere does not mean it belongs there. Every piece of equipment had a designated office, a specific purpose, and a person waiting for it. Getting that right mattered.</p>
+    <p class="body">That lesson stayed with me beyond the stockroom. It made me reflect on my own path — that in life and in a career, fitting in is not the same as belonging. I want to be in a place where my skills, my values, and my purpose are all aligned. This OJT helped me understand that belonging comes from doing work that is meaningful, doing it with integrity, and doing it for the right reasons.</p>
+    <p class="body">I am grateful for every task I was given at the SPMO, no matter how small it seemed. Each one shaped me into a more responsible, more self-aware, and more purposeful individual — and I carry those lessons with me as I step forward into my professional career.</p>
+      <p>"This OJT experience has solidified my passion for web development and public service technology. The real-world exposure gave me a deeper understanding of how technology can truly make a difference in people's lives."</p>
+    </div>
+    <div class="info-grid">
+      <div class="info-box">
+        <h4>Challenges Faced</h4>
+        <p>Adapting to a government workplace environment, understanding legacy systems, meeting deadlines, and communicating technical solutions clearly to non-technical staff.</p>
+      </div>
+      <div class="info-box">
+        <h4>How I Overcame Them</h4>
+        <p>By asking questions from senior staff, doing extra research after office hours, staying proactive, and treating every challenge as a learning opportunity.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ APPENDICES ════════════════ -->
+<div class="content-section" id="sec-appendices">
+  <div class="section-card" style="margin-bottom:1rem">
+    <div class="section-title">Appendices</div>
+    <p class="body">The following documents support and supplement the content of this OJT e-portfolio. Click <strong>View Document</strong> on any appendix to open and view it. All documents have been submitted to the school's OJT coordinator as part of the official OJT requirements.</p>
+  </div>
+
+  <!-- Appendix cards -->
+  <div id="appendix-list"></div>
+
+  <!-- Contact info -->
+  <div class="section-card" style="margin-top:0">
+    <div class="section-subtitle" style="margin-top:0">Contact & Reference Information</div>
+    <div style="background:#f9fafb;border:1px solid var(--border);border-radius:8px;padding:1rem;margin-top:0.75rem">
+      <table class="detail-table">
+        <tr><td>Student Name</td><td>Chris D. La Rosa</td></tr>
+        <tr><td>Student ID</td><td>MA22-IT-02685</td></tr>
+        <tr><td>Course</td><td>BS Information Technology, 4th Year</td></tr>
+        <tr><td>School</td><td>College of Arts, Science, and Technology</td></tr>
+        <tr><td>OJT Adviser</td><td>Ailen B. Garcia</td></tr>
+        <tr><td>Host Company</td><td>Supply and Property Management Office</td></tr>
+        <tr><td>Internship Period</td><td>January 28, 2026 – May 07, 2026</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ DOCUMENT MODAL ════════════════ -->
+<div id="docModal" style="display:none;position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,0.65);overflow-y:auto;padding:1.5rem 1rem">
+  <div style="background:white;border-radius:16px;max-width:800px;margin:0 auto;position:relative;box-shadow:0 25px 60px rgba(0,0,0,0.35)">
+    <!-- Modal header -->
+    <div style="padding:1.5rem 1.75rem 1rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between">
+      <h2 id="modalTitle" style="font-size:1.3rem;font-weight:700;color:var(--navy)">Document</h2>
+      <button onclick="closeModal()" style="background:none;border:none;cursor:pointer;font-size:1.5rem;color:var(--muted);line-height:1;padding:4px 8px;border-radius:6px;transition:background 0.2s" onmouseover="this.style.background='#f3f4f6'" onmouseout="this.style.background='none'">×</button>
+    </div>
+    <!-- Modal body -->
+    <div style="padding:1.5rem 1.75rem">
+      <div id="modalContent" style="min-height:400px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1rem">
+        <!-- Content injected here -->
+      </div>
+    </div>
+    <!-- Modal footer nav -->
+    <div id="modalFooter" style="padding:1rem 1.75rem;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between">
+      <button id="modalPrev" onclick="modalNav(-1)" style="padding:0.5rem 1.2rem;border-radius:8px;border:1px solid var(--border);background:white;color:var(--muted);cursor:pointer;font-size:0.82rem;font-weight:500;font-family:inherit;transition:all 0.2s">← Previous</button>
+      <span id="modalPageInfo" style="font-size:0.8rem;color:var(--muted)"></span>
+      <button id="modalNext" onclick="modalNav(1)" style="padding:0.5rem 1.2rem;border-radius:8px;border:1px solid var(--border);background:white;color:var(--muted);cursor:pointer;font-size:0.82rem;font-weight:500;font-family:inherit;transition:all 0.2s">Next →</button>
+    </div>
+  </div>
+</div>
+
+</main>
+</div><!-- end layout -->
+
+<!-- ── FOOTER ── -->
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3>OJT Student Portfolio</h3>
+      <p>A comprehensive documentation of on-the-job training experiences, projects, and achievements.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Portfolio Sections</h4>
+      <a onclick="goTo('title')">Title Page</a>
+      <a onclick="goTo('intro')">Introduction</a>
+      <a onclick="goTo('company')">Company Profile</a>
+      <a onclick="goTo('work')">Work Experiences</a>
+      <a onclick="goTo('assessment')">Assessment</a>
+      <a onclick="goTo('appendices')">Appendices</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a onclick="goTo('company-nature')">Nature of Agency</a>
+      <a onclick="goTo('company-mission')">Mission & Vision</a>
+      <a onclick="goTo('company-org')">Organization Structure</a>
+      <a onclick="goTo('company-history')">History & Background</a>
+    </div>
+    <div class="footer-col">
+      <h4>Work Experience</h4>
+      <a onclick="goTo('work-weekly')">Weekly Reports</a>
+      <a onclick="goTo('work-dtr')">Daily Time Record</a>
+      <a onclick="goTo('work-progress')">Progress Report</a>
+      <a onclick="goTo('work-analysis')">Analysis Report</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 OJT Student Portfolio | Chris D. La Rosa | Bachelor of Science in Information Technology | 4th Year Section F</p>
+    <div class="footer-socials">
+      
+      <a href="https://www.facebook.com/Sirhc0120" title="Facebook"><img src="fb.png" alt="School Seal" style="width:100%;height:100%;object-fit:contain;border-radius:50%;" onerror="this.style.display='none';this.parentElement.innerHTML='SCHOOL&lt;br/&gt;SEAL'"></a>
+    </div>
+  </div>
+</footer>
+<script>
+// ── APPENDIX DATA ──────────────────────────────────────────────
+// To add your real document: set file: 'your-filename.jpg' (or .pdf, .png)
+// Place the file in the same folder as this HTML file.
+// Type: 'image' for jpg/png, 'pdf' for PDF files
+const appendices = [
+  { label:'Appendix A', title:'Evaluation Form',                            desc:'Official evaluation form used to assess student performance during the internship period.',        images:['appendix_a1.jpg','appendix_a2.jpg'], type:'image' },
+  { label:'Appendix B', title:'Photocopy Registration Form',                desc:'Copy of the official registration form for the internship program.',                               images:['appendix_b.jpg'],  type:'image' },
+  { label:'Appendix C', title:'Photocopy Validated ID',                     desc:'Copy of the validated identification card used during the internship.',                            images:['appendix_c.jpg','appendix_c1.jpg'],  type:'image' },
+  { label:'Appendix D', title:"Parent's Consent",                           desc:"Signed parental consent form allowing the student to undergo the OJT program.",                   images:['appendix_d.jpg'],  type:'image' },
+  { label:'Appendix E', title:'Medical Certificate',                         desc:'Medical certificate confirming the student is fit to undergo the internship.',                    images:['appendix_e.jpg'],  type:'image' },
+  { label:'Appendix F', title:'Certificate of Good Moral Character & Application Letter', desc:'Certificate of good moral character and formal application letter to the host company.', images:['appendix_f.jpg'], type:'image' },
+  { label:'Appendix G', title:'Application Letter',                          desc:'Formal application letter submitted to SPMO for the OJT placement.',                             images:['appendix_g.jpg'],  type:'image' },
+  { label:'Appendix H', title:'Endorsement Letter',                          desc:'Endorsement letter from the school authorizing the student to undergo OJT.',                     images:['appendix_h.jpg'],  type:'image' },
+  { label:'Appendix I', title:'Memorandum of Agreement',                    desc:'Signed memorandum of agreement between the school and SPMO.',                                     images:['appendix_i.jpg'],  type:'image' },
+  { label:'Appendix J', title:'Daily Time Record (Time Card)',               desc:'Complete daily time record showing attendance and hours rendered throughout the internship.',     images:['appendix_j.jpg'],  type:'image' },
+  { label:'Appendix K', title:'Certificate of Completion',                  desc:'Official certificate of completion issued by SPMO upon finishing the OJT.',                       images:['appendix_k.jpg'],  type:'image' },
+  { label:'Appendix L', title:'Certificate of Clearance',                   desc:'Clearance certificate confirming all OJT obligations have been fulfilled.',                       images:['appendix_l.jpg'],  type:'image' },
+  { label:'Appendix M', title:'Pictures during Pre-service Seminar',        desc:'Photo documentation taken during the pre-service seminar before the internship.',                 images:['appendix_m.jpg'],  type:'image' },
+  { label:'Appendix N', title:'Pictures during Office Works',               desc:'Photo documentation of activities and tasks performed during the internship.',                    images:['appendix_n.jpg'],  type:'image' },
+  { label:'Appendix O', title:'Code of Ethics for CAST Student Internship', desc:'Official code of ethics and conduct for CAST student interns.',                                   images:['appendix_o.jpg'],  type:'image' },
+  { label:'Appendix P', title:'Curriculum Vitae',                           desc:"The student's curriculum vitae submitted during the OJT application.",                            images:['appendix_p.jpg'],  type:'image' },
+  { label:'Appendix Q', title:'On-the-Job Training Portfolio Evaluation Form', desc:'Final evaluation form for the OJT portfolio submitted to the school coordinator.',             images:['appendix_q.jpg'],  type:'image' },
+];
+
+// SVG icons per appendix type
+const iconSVGs = {
+  doc: `<svg viewBox="0 0 24 24" fill="currentColor" width="28" height="28"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>`,
+  id:  `<svg viewBox="0 0 24 24" fill="currentColor" width="28" height="28"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-8 2.75c1.24 0 2.25 1.01 2.25 2.25S13.24 11.25 12 11.25 9.75 10.24 9.75 9 10.76 6.75 12 6.75zM17 17H7v-1.5c0-1.67 3.33-2.5 5-2.5s5 .83 5 2.5V17z"/></svg>`,
+  img: `<svg viewBox="0 0 24 24" fill="currentColor" width="28" height="28"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>`,
+};
+
+function getIconSVG(idx){
+  if(idx===2||idx===12||idx===13) return iconSVGs.id;
+  return iconSVGs.doc;
+}
+function buildAppendixCards(){
+  const container = document.getElementById('appendix-list');
+  
+  container.style.cssText = `
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  width: 100%;
+  margin: 0 0 1rem 0;
+  padding: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+`;
+
+  container.innerHTML = appendices.map((a, i) => `
+    <div style="
+      background: white;
+      border-radius: 14px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.75rem;
+      box-sizing: border-box;
+      border: 1px solid #e5e7eb;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: default;
+    "
+    onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 6px 20px rgba(0,0,0,0.1)'"
+    onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='0 2px 10px rgba(0,0,0,0.06)'"
+    >
+      <!-- Icon circle -->
+      <div style="
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        background: #e8eaf6;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #3f51b5;
+        flex-shrink: 0;
+      ">${getIconSVG(i)}</div>
+
+      <!-- Label badge -->
+      <span style="
+        font-size: 0.65rem;
+        font-weight: 700;
+        color: #3f51b5;
+        background: #e8eaf6;
+        padding: 0.2rem 0.65rem;
+        border-radius: 50px;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+      ">${a.label}</span>
+
+      <!-- Title -->
+      <h3 style="
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: #1a237e;
+        margin: 0;
+        line-height: 1.3;
+      ">${a.title}</h3>
+
+      <!-- Description -->
+      <p style="
+        font-size: 0.75rem;
+        color: #6b7280;
+        line-height: 1.55;
+        margin: 0;
+        flex: 1;
+      ">${a.desc}</p>
+
+      <!-- View Document button -->
+      <button
+        onclick="openModal(${i})"
+        onmouseover="this.style.background='#283593'"
+        onmouseout="this.style.background='#1a237e'"
+        style="
+          width: 100%;
+          padding: 0.6rem 1rem;
+          background: #1a237e;
+          color: white;
+          border: none;
+          border-radius: 8px;
+          font-size: 0.8rem;
+          font-weight: 600;
+          cursor: pointer;
+          font-family: inherit;
+          transition: background 0.2s;
+          margin-top: auto;
+        "
+      >View Document</button>
+    </div>
+  `).join('');
+}
+// ── MODAL ──────────────────────────────────────────────────────
+let currentAppendix = 0;
+let currentImageIdx = 0;
+
+function openModal(idx){
+  currentAppendix = idx;
+  currentImageIdx = 0;
+  renderModal();
+  document.getElementById('docModal').style.display='block';
+  document.body.style.overflow='hidden';
+}
+
+function closeModal(){
+  document.getElementById('docModal').style.display='none';
+  document.body.style.overflow='';
+}
+
+function modalNav(dir){
+  const a = appendices[currentAppendix];
+  const images = Array.isArray(a.images) ? a.images : [a.images];
+  currentImageIdx = Math.max(0, Math.min(images.length - 1, currentImageIdx + dir));
+  renderModal();
+}
+
+function jumpImage(idx){
+  currentImageIdx = idx;
+  renderModal();
+}
+
+function renderModal(){
+  const a = appendices[currentAppendix];
+  const images = Array.isArray(a.images) ? a.images : [a.images];
+  const totalImages = images.length;
+  const file = images[currentImageIdx];
+
+  // Title
+  document.getElementById('modalTitle').textContent =
+    totalImages > 1 ? `${a.title} — Image ${currentImageIdx + 1} of ${totalImages}` : a.title;
+
+  // Hide the appendix counter in the center — just show image position
+  document.getElementById('modalPageInfo').textContent =
+    totalImages > 1 ? `Image ${currentImageIdx + 1} of ${totalImages}` : '';
+
+  // Prev/Next only navigate within THIS appendix's images
+  const prevBtn = document.getElementById('modalPrev');
+  const nextBtn = document.getElementById('modalNext');
+
+  if(totalImages <= 1){
+    // Single image — hide both buttons entirely
+    prevBtn.style.visibility = 'hidden';
+    nextBtn.style.visibility = 'hidden';
+  } else {
+    prevBtn.style.visibility = 'visible';
+    nextBtn.style.visibility = 'visible';
+    prevBtn.disabled = currentImageIdx === 0;
+    prevBtn.style.opacity = currentImageIdx === 0 ? '0.35' : '1';
+    prevBtn.textContent = '← Previous Image';
+    nextBtn.disabled = currentImageIdx === totalImages - 1;
+    nextBtn.style.opacity = currentImageIdx === totalImages - 1 ? '0.35' : '1';
+    nextBtn.textContent = 'Next Image →';
+  }
+
+  // Render image
+  const content = document.getElementById('modalContent');
+  const uid = 'ph-' + currentAppendix + '-' + currentImageIdx;
+
+  if(a.type === 'pdf'){
+    content.innerHTML = `
+      <div style="width:100%;min-height:500px">
+        <object data="${file}" type="application/pdf" width="100%" height="500" style="border-radius:8px;border:1px solid #e5e7eb">
+          <div style="text-align:center;padding:3rem;color:#6b7280">
+            <div style="font-size:3rem;margin-bottom:1rem">📄</div>
+            <p style="margin-bottom:1rem;font-weight:600;color:#1a237e">${a.title}</p>
+            <p style="font-size:0.85rem;margin-bottom:1.5rem">PDF preview not available.<br/>Click below to open directly.</p>
+            <a href="${file}" target="_blank" style="padding:0.6rem 1.5rem;background:#1a237e;color:white;border-radius:8px;text-decoration:none;font-size:0.85rem;font-weight:600">Open PDF</a>
+          </div>
+        </object>
+      </div>`;
+  } else {
+    content.innerHTML = `
+      <div style="width:100%;text-align:center">
+        <img src="${file}" alt="${a.title}"
+          style="max-width:100%;max-height:65vh;border-radius:8px;border:1px solid #e5e7eb;object-fit:contain;display:block;margin:0 auto"
+          onerror="this.style.display='none';document.getElementById('${uid}').style.display='flex'"
+        />
+        <div id="${uid}" style="display:none;flex-direction:column;align-items:center;justify-content:center;min-height:320px;padding:2rem;gap:1rem">
+          <div style="width:80px;height:80px;border-radius:50%;background:#e8eaf6;display:flex;align-items:center;justify-content:center;color:#3f51b5;font-size:2.5rem">📄</div>
+          <p style="font-weight:600;color:#1a237e;font-size:1rem">${a.title}</p>
+          <p style="font-size:0.85rem;color:#6b7280;text-align:center;max-width:360px">
+            File not yet uploaded. Place <code style="background:#f3f4f6;padding:2px 6px;border-radius:4px;font-family:monospace">${file}</code> in the same folder as this HTML file.
+          </p>
+        </div>
+
+        ${totalImages > 1 ? `
+        <div style="margin-top:1rem;display:flex;align-items:center;justify-content:center;gap:8px">
+          ${images.map((_, i) => `
+            <span onclick="jumpImage(${i})" style="
+              width:${i === currentImageIdx ? '24px' : '10px'};
+              height:10px;
+              border-radius:5px;
+              background:${i === currentImageIdx ? '#1a237e' : '#c5cae9'};
+              display:inline-block;
+              cursor:pointer;
+              transition:all 0.25s;
+            "></span>
+          `).join('')}
+        </div>` : ''}
+      </div>`;
+  }
+}
+
+// Close on backdrop click
+document.getElementById('docModal').addEventListener('click', function(e){
+  if(e.target === this) closeModal();
+});
+
+// Keyboard: arrow keys only navigate within the current appendix's images
+document.addEventListener('keydown', function(e){
+  if(document.getElementById('docModal').style.display === 'none') return;
+  if(e.key === 'Escape') closeModal();
+  if(e.key === 'ArrowLeft')  modalNav(-1);
+  if(e.key === 'ArrowRight') modalNav(1);
+});
+
+// ── NAVIGATION ──────────────────────────────────────────────────
+const pages={
+  'title':'sec-title','acknowledgment':'sec-title','prayer':'sec-title',
+  'philosophy':'sec-title','career':'sec-title',
+  'intro':'sec-intro','intro-importance':'sec-intro','intro-objectives':'sec-intro','intro-time':'sec-intro',
+  'company':'sec-company','company-nature':'sec-company','company-mission':'sec-company','company-history':'sec-company','company-org':'sec-company',
+  'work':'sec-work','work-weekly':'sec-work','work-dtr':'sec-work','work-progress':'sec-work','work-analysis':'sec-work',
+  'assessment':'sec-assessment',
+  'appendices':'sec-appendices'
+};
+const navMap={
+  'sec-title':'nl-title','sec-intro':'nl-intro','sec-company':'nl-company',
+  'sec-work':'nl-work','sec-assessment':'nl-assessment','sec-appendices':'nl-appendices'
+};
+function goTo(id){
+  const secId=pages[id]||'sec-title';
+  document.querySelectorAll('.content-section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(secId).classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));
+  const navId=navMap[secId];
+  if(navId){
+    const el=document.getElementById(navId);
+    if(el){el.classList.add('active');openSubIfNeeded(navId);}
+  }
+  window.scrollTo({top:0,behavior:'smooth'});
+  closeSidebar();
+  setTimeout(()=>{
+    const anchor=document.getElementById(id);
+    if(anchor)anchor.scrollIntoView({behavior:'smooth',block:'start'});
+  },100);
+}
+function openSubIfNeeded(navId){
+  const map={'nl-intro':'sub-intro','nl-company':'sub-company','nl-work':'sub-work'};
+  const subId=map[navId];
+  if(subId){
+    const sub=document.getElementById(subId);
+    const link=document.getElementById(navId);
+    if(sub){sub.classList.add('open');if(link)link.classList.add('open');}
+  }
+}
+function toggleSub(subId,linkId){
+  const sub=document.getElementById(subId);
+  const link=document.getElementById(linkId);
+  if(sub){sub.classList.toggle('open');if(link)link.classList.toggle('open');}
+}
+function toggleSidebar(){
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('open');
+}
+function closeSidebar(){
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('open');
+}
+
+// ── WEEKLY REPORT DATA ──────────────────────────────────────────
+const weeklyData = [
+  { week:'Week 1', period:'January 28 – 30, 2026', title:'Orientation & SPMO Familiarization',
+    problems:'None', remarks:'Smooth introduction to the SPMO workplace and staff',
+    accomplishments:[
+      'Attended orientation and briefing with SPMO supervisors and staff',
+      'Familiarized with SPMO office procedures and property records system',
+      'Reviewed existing equipment inventory files and logbooks',
+      'Learned how RIS (Requisition and Issue Slip) numbers are assigned to equipment',
+      'Understood the basic workflow of equipment request and release in SPMO'
+    ],
+    skills:['Workplace Orientation','Inventory Familiarization','RIS Process Learning','Office Protocol','Record Review'] },
+
+  { week:'Week 2', period:'February 2 – 6, 2026', title:'Equipment Encoding & RIS Processing',
+    problems:'None', remarks:'Successfully learned RIS requesting and equipment data encoding',
+    accomplishments:[
+      'Assisted in encoding property records of newly received government equipment',
+      'Inputting data records of releasing equipment to requesting offices',
+      'Requested RIS for the Office of the President for podium equipment',
+      'Arranged and sorted equipment in stockroom alphabetically by equipment name',
+      'Updated property acknowledgment receipts for distributed equipment'
+    ],
+    skills:['Data Encoding','RIS Processing','Property Records','Stockroom Organization','Document Updating'] },
+
+  { week:'Week 3', period:'February 9 – 13, 2026', title:'Inventory Verification & Equipment Release',
+    problems:'None', remarks:'Tasks completed accurately and on time',
+    accomplishments:[
+      'Encoded incoming equipment deliveries into the property inventory system',
+      'Assisted in verifying equipment serial numbers against delivery receipts',
+      'Prepared RIS forms for equipment requests from the College of Arts building',
+      'Inputting data records of equipment released to various campus offices',
+      'Gained deeper understanding of equipment tracking from receipt to release'
+    ],
+    skills:['Inventory Verification','Serial Number Checking','RIS Form Preparation','Data Encoding','Equipment Tracking'] },
+
+  { week:'Week 4', period:'February 16 – 20, 2026', title:'Stockroom Organization & Staff Meeting',
+    problems:'None', remarks:'Stockroom properly organized; attended first staff meeting',
+    accomplishments:[
+      'Arranged and labeled equipment shelves in the SPMO stockroom',
+      'Assisted in processing equipment request from the Registrar\'s Office',
+      'Encoded property transfer records for inter-office equipment movement',
+      'Attended staff meeting to discuss upcoming equipment delivery and distribution plan',
+      'Learned proper inter-office equipment transfer documentation procedures'
+    ],
+    skills:['Stockroom Management','Shelf Labeling','Property Transfer Records','Meeting Participation','Inter-Office Coordination'] },
+
+  { week:'Week 5', period:'February 23 – 27, 2026', title:'Equipment Sorting & Inventory Count',
+    problems:'None', remarks:'All encoding and sorting tasks completed successfully',
+    accomplishments:[
+      'Sorted and organized newly arrived government-issued furniture by type',
+      'Inputting data records of releasing equipment to the Finance Office',
+      'Requested RIS for the Office of the VP for Academic Affairs for computer units',
+      'Updated equipment status in property inventory — marked released items as distributed',
+      'Assisted in physical count and verification of stockroom equipment inventory'
+    ],
+    skills:['Furniture Sorting','Data Encoding','RIS Requesting','Inventory Status Update','Physical Count'] },
+
+  { week:'Week 6', period:'March 2 – 6, 2026', title:'Campus Delivery Preparation & Equipment Loading',
+    problems:'None', remarks:'First campus delivery experience completed successfully',
+    accomplishments:[
+      'Encoded property records of laboratory equipment for the IT Department',
+      'Requested RIS for the Guidance Office for furniture and office equipment',
+      'Arranged and sorted every equipment alphabetically in the stockroom',
+      'Inputting data records of releasing equipment to the Library and Research Office',
+      'Assisted in loading equipment into jeep to travel requested items to Sablayan OMSC'
+    ],
+    skills:['Property Encoding','RIS Processing','Stockroom Sorting','Data Encoding','Equipment Loading'] },
+
+  { week:'Week 7', period:'March 9 – 12, 2026', title:'Sablayan Campus Delivery & Staff Meeting',
+    problems:'None', remarks:'Sablayan OMSC delivery completed; staff meeting held for vehicle coordination',
+    accomplishments:[
+      'Attended staff meeting — discussed what equipment to load into jeep and vehicle for Sablayan campus delivery',
+      'Put equipment into jeep to travel the requested items to Sablayan OMSC campus',
+      'Encoded delivery receipt and property transfer documents for Sablayan OMSC delivery',
+      'Inputting data records of released equipment after Sablayan campus delivery',
+      'Gained firsthand experience in off-campus government property delivery process'
+    ],
+    skills:['Staff Coordination','Equipment Transport','Delivery Documentation','Data Encoding','Off-Campus Delivery'] },
+
+  { week:'Week 8', period:'March 16 – 19, 2026', title:'Post-Delivery Encoding & RIS Processing',
+    problems:'None', remarks:'Post-delivery records updated accurately',
+    accomplishments:[
+      'Requested RIS for OMSC Main Campus administrative offices for office supplies',
+      'Arranged and sorted returned and remaining equipment in the stockroom',
+      'Encoded property acknowledgment receipts for equipment distributed to Sablayan campus',
+      'Assisted in verifying equipment count and condition after Sablayan delivery',
+      'Updated inventory to reflect changes after the Sablayan campus delivery'
+    ],
+    skills:['RIS Processing','Stockroom Organization','Acknowledgment Receipt Encoding','Post-Delivery Verification','Inventory Update'] },
+
+  { week:'Week 9', period:'March 23 – 26, 2026', title:'New Deliveries & Another Campus Equipment Transport',
+    problems:'None', remarks:'Government delivery received and processed; another campus delivery completed',
+    accomplishments:[
+      'Inputting data records of incoming equipment from central government delivery',
+      'Requested RIS for the Office of Student Affairs for audio-visual equipment',
+      'Sorted and organized equipment received from government delivery by category',
+      'Assisted in loading equipment into vehicle for delivery to another OMSC campus branch',
+      'Encoded all property transfer documents for the campus delivery'
+    ],
+    skills:['Data Encoding','RIS Requesting','Equipment Sorting','Vehicle Loading','Property Transfer Documentation'] },
+
+  { week:'Week 10', period:'March 30, 2026', title:'Staff Meeting – Delivery Planning & Coordination',
+    problems:'None', remarks:'Productive staff meeting; delivery plan finalized for April',
+    accomplishments:[
+      'Attended staff meeting to discuss equipment allocation and vehicle loading plan for upcoming campus deliveries',
+      'Assisted in preparing the equipment checklist for April delivery schedule',
+      'Reviewed pending RIS requests from various offices across OMSC campuses',
+      'Coordinated with senior staff on vehicle assignment for multiple campus deliveries',
+      'Updated stockroom records in preparation for the upcoming April delivery runs'
+    ],
+    skills:['Staff Meeting Participation','Delivery Planning','Checklist Preparation','RIS Review','Stockroom Preparation'] },
+
+  { week:'Week 11', period:'April 6 – 9, 2026', title:'RIS Processing & Equipment Sorting for April Deliveries',
+    problems:'None', remarks:'April equipment preparation tasks completed efficiently',
+    accomplishments:[
+      'Requested RIS for the College of Engineering for technical equipment and tools',
+      'Inputting data records of releasing equipment to the Human Resource Office',
+      'Arranged and sorted every equipment by type and campus destination',
+      'Verified equipment against approved RIS forms before packing for delivery',
+      'Updated property inventory for all equipment prepared for April campus deliveries'
+    ],
+    skills:['RIS Processing','Data Encoding','Equipment Sorting','Pre-Delivery Verification','Inventory Update'] },
+
+  { week:'Week 12', period:'April 14 – 16, 2026', title:'Rizal Campus Delivery & Mamburao Planning Meeting',
+    problems:'None', remarks:'Rizal campus delivery completed; Mamburao delivery meeting held',
+    accomplishments:[
+      'Put equipment into jeep to travel the requested items to the Rizal OMSC campus',
+      'Encoded property transfer forms and delivery receipts for Rizal campus equipment release',
+      'Attended staff meeting to coordinate vehicle assignment and equipment checklist for Mamburao delivery',
+      'Assisted in preparing and organizing equipment designated for Mamburao campus',
+      'Learned multi-campus delivery coordination procedures used by the SPMO'
+    ],
+    skills:['Equipment Transport','Delivery Documentation','Staff Meeting','Mamburao Delivery Preparation','Multi-Campus Coordination'] },
+
+  { week:'Week 13', period:'April 20 – 23, 2026', title:'Mamburao Campus Delivery & Records Update',
+    problems:'None', remarks:'Mamburao delivery successfully completed; all records updated',
+    accomplishments:[
+      'Assisted in loading and securing equipment into assigned vehicle for Mamburao campus delivery',
+      'Inputting data records of all equipment released during the Mamburao campus delivery',
+      'Requested RIS for the Office of the Campus Administrator for furniture equipment',
+      'Updated property inventory records after completion of all April campus equipment deliveries',
+      'Verified delivery receipts and acknowledgment forms signed by Mamburao campus recipients'
+    ],
+    skills:['Equipment Loading','Data Encoding','RIS Requesting','Inventory Update','Delivery Verification'] },
+
+  { week:'Week 14', period:'April 27 – 29, 2026', title:'Final Stockroom Sorting & Remaining Equipment Encoding',
+    problems:'None', remarks:'All remaining April tasks completed; stockroom properly organized',
+    accomplishments:[
+      'Arranged and sorted remaining stockroom equipment after all April deliveries',
+      'Encoded final property acknowledgment receipts for all April equipment distributions',
+      'Inputting data records of remaining unreleased equipment in the SPMO stockroom',
+      'Cross-checked all encoded records against physical stockroom inventory',
+      'Prepared summary list of all equipment transactions handled during the internship'
+    ],
+    skills:['Stockroom Organization','Acknowledgment Receipt Encoding','Data Encoding','Record Cross-Checking','Summary Reporting'] },
+
+  { week:'Week 15 (Final)', period:'May 4 – 7, 2026', title:'Final Inventory, Turnover & OJT Completion',
+    problems:'None', remarks:'All OJT requirements successfully completed at SPMO',
+    accomplishments:[
+      'Assisted in final inventory count of all SPMO stockroom equipment before OJT completion',
+      'Encoded summary report of all equipment released and received during the internship period',
+      'Attended staff farewell gathering — turnover of OJT responsibilities and final remarks from supervisors',
+      'Received Certificate of Completion and Certificate of Clearance from SPMO',
+      'Completed all OJT requirements with 100% task fulfillment at the Supply and Property Management Office'
+    ],
+    skills:['Final Inventory Count','Summary Report Encoding','OJT Turnover','Certificate Receiving','Professional Closing'] }
+];
+
+// ── DTR DATA ──────────────────────────────────────────────────────
+const dtrData = [
+  // ── JANUARY ──
+  {date:'01/28/2026',desc:'Orientation and briefing with SPMO supervisors and staff',type:'Meeting',hours:'08:00'},
+  {date:'01/29/2026',desc:'Familiarization with SPMO office procedures and property records system',type:'Activity',hours:'08:00'},
+  {date:'01/30/2026',desc:'Reviewed existing equipment inventory files and logbooks',type:'Activity',hours:'08:00'},
+
+  // ── FEBRUARY ──
+  {date:'02/02/2026',desc:'Assisted in encoding property records of newly received government equipment',type:'Activity',hours:'08:00'},
+  {date:'02/03/2026',desc:'Inputting data records of releasing equipment to requesting offices',type:'Activity',hours:'08:00'},
+  {date:'02/04/2026',desc:'Requesting RIS for the Office of the President for podium equipment',type:'Activity',hours:'08:00'},
+  {date:'02/05/2026',desc:'Arranged and sorted equipment in stockroom alphabetically by equipment name',type:'Activity',hours:'08:00'},
+  {date:'02/06/2026',desc:'Updated property acknowledgment receipts for distributed equipment',type:'Activity',hours:'08:00'},
+  {date:'02/09/2026',desc:'Encoded incoming equipment deliveries into the property inventory system',type:'Activity',hours:'08:00'},
+  {date:'02/11/2026',desc:'Assisted in verifying equipment serial numbers against delivery receipts',type:'Activity',hours:'08:00'},
+  {date:'02/12/2026',desc:'Prepared RIS forms for equipment requests from the College of Arts building',type:'Activity',hours:'08:00'},
+  {date:'02/13/2026',desc:'Inputting data records of equipment released to various campus offices',type:'Activity',hours:'08:00'},
+  {date:'02/16/2026',desc:'Arranged and labeled equipment shelves in the SPMO stockroom',type:'Activity',hours:'08:00'},
+  {date:'02/17/2026',desc:'Assisted in processing equipment request from the Registrar\'s Office',type:'Activity',hours:'08:00'},
+  {date:'02/19/2026',desc:'Encoded property transfer records for inter-office equipment movement',type:'Activity',hours:'08:00'},
+  {date:'02/20/2026',desc:'Staff meeting to discuss upcoming equipment delivery and distribution plan',type:'Meeting',hours:'08:00'},
+  {date:'02/23/2026',desc:'Sorted and organized newly arrived government-issued furniture by type',type:'Activity',hours:'08:00'},
+  {date:'02/24/2026',desc:'Inputting data records of releasing equipment to the Finance Office',type:'Activity',hours:'08:00'},
+  {date:'02/25/2026',desc:'Requesting RIS for the Office of the VP for Academic Affairs for computer units',type:'Activity',hours:'08:00'},
+  {date:'02/26/2026',desc:'Updated equipment status in property inventory — marked released items as distributed',type:'Activity',hours:'08:00'},
+  {date:'02/27/2026',desc:'Assisted in physical count and verification of stockroom equipment inventory',type:'Activity',hours:'08:00'},
+
+  // ── MARCH (10 hours) ──
+  {date:'03/02/2026',desc:'Encoded property records of laboratory equipment for the IT Department',type:'Activity',hours:'10:00'},
+  {date:'03/03/2026',desc:'Requesting RIS for the Guidance Office for furniture and office equipment',type:'Activity',hours:'10:00'},
+  {date:'03/04/2026',desc:'Arrange properly the sorting of every equipment by alphabet in the stockroom',type:'Activity',hours:'10:00'},
+  {date:'03/05/2026',desc:'Inputting data records of releasing equipment to the Library and Research Office',type:'Activity',hours:'10:00'},
+  {date:'03/06/2026',desc:'Assisted in loading equipment into jeep to travel requested items to Sablayan OMSC',type:'Activity',hours:'10:00'},
+  {date:'03/09/2026',desc:'Staff meeting — gathered all staff to discuss what equipment to load into jeep and vehicle for Sablayan campus delivery',type:'Meeting',hours:'10:00'},
+  {date:'03/10/2026',desc:'Put equipment into jeep to travel the requested items to Sablayan OMSC campus',type:'Activity',hours:'10:00'},
+  {date:'03/11/2026',desc:'Encoded delivery receipt and property transfer documents for Sablayan OMSC delivery',type:'Activity',hours:'10:00'},
+  {date:'03/12/2026',desc:'Inputting data records of released equipment after Sablayan campus delivery',type:'Activity',hours:'10:00'},
+  {date:'03/16/2026',desc:'Requesting RIS for the OMSC Main Campus administrative offices for office supplies',type:'Activity',hours:'10:00'},
+  {date:'03/17/2026',desc:'Arrange properly the sorting of returned and remaining equipment in the stockroom',type:'Activity',hours:'10:00'},
+  {date:'03/18/2026',desc:'Encoded property acknowledgment receipts for equipment distributed to Sablayan campus',type:'Activity',hours:'10:00'},
+  {date:'03/19/2026',desc:'Assisted in verifying equipment count and condition after Sablayan delivery',type:'Activity',hours:'10:00'},
+  {date:'03/23/2026',desc:'Inputting data records of incoming equipment from central government delivery',type:'Activity',hours:'10:00'},
+  {date:'03/24/2026',desc:'Requesting RIS for the Office of Student Affairs for audio-visual equipment',type:'Activity',hours:'10:00'},
+  {date:'03/25/2026',desc:'Sorted and organized equipment received from government delivery by category',type:'Activity',hours:'10:00'},
+  {date:'03/26/2026',desc:'Assisted in loading equipment into vehicle for delivery to another OMSC campus branch',type:'Activity',hours:'10:00'},
+  {date:'03/30/2026',desc:'Staff meeting — discussed equipment allocation and vehicle loading plan for upcoming campus deliveries',type:'Meeting',hours:'10:00'},
+
+  // ── APRIL (10 hours) ──
+  {date:'04/06/2026',desc:'Requesting RIS for the College of Engineering for technical equipment and tools',type:'Activity',hours:'10:00'},
+  {date:'04/08/2026',desc:'Inputting data records of releasing equipment to the Human Resource Office',type:'Activity',hours:'10:00'},
+  {date:'04/09/2026',desc:'Arrange properly the sorting of every equipment by type and campus destination',type:'Activity',hours:'10:00'},
+  {date:'04/14/2026',desc:'Put equipment into jeep to travel the requested items to the Rizal OMSC campus',type:'Activity',hours:'10:00'},
+  {date:'04/15/2026',desc:'Encoded property transfer forms and delivery receipts for Rizal campus equipment release',type:'Activity',hours:'10:00'},
+  {date:'04/16/2026',desc:'Staff meeting — coordinated with staff on vehicle assignment and equipment checklist for Mamburao delivery',type:'Meeting',hours:'10:00'},
+  {date:'04/20/2026',desc:'Assisted in loading and securing equipment into assigned vehicle for Mamburao campus delivery',type:'Activity',hours:'10:00'},
+  {date:'04/21/2026',desc:'Inputting data records of all equipment released during the Mamburao campus delivery',type:'Activity',hours:'10:00'},
+  {date:'04/22/2026',desc:'Requesting RIS for the Office of the Campus Administrator for furniture equipment',type:'Activity',hours:'10:00'},
+  {date:'04/23/2026',desc:'Updated property inventory records after completion of all April campus equipment deliveries',type:'Activity',hours:'10:00'},
+  {date:'04/27/2026',desc:'Arrange properly the sorting of remaining stockroom equipment after April deliveries',type:'Activity',hours:'10:00'},
+  {date:'04/28/2026',desc:'Encoded final property acknowledgment receipts for all April equipment distributions',type:'Activity',hours:'10:00'},
+  {date:'04/29/2026',desc:'Inputting data records of remaining unreleased equipment in the SPMO stockroom',type:'Activity',hours:'10:00'},
+
+  // ── MAY (8 hours) ──
+  {date:'05/04/2026',desc:'Assisted in final inventory count of all SPMO stockroom equipment before OJT completion',type:'Activity',hours:'08:00'},
+  {date:'05/05/2026',desc:'Encoded summary report of all equipment released and received during the internship period',type:'Activity',hours:'08:00'},
+  {date:'05/06/2026',desc:'Staff farewell gathering — turnover of OJT responsibilities and final remarks from supervisors',type:'Meeting',hours:'08:00'},
+  {date:'05/07/2026',desc:'Received Certificate of Completion and Certificate of Clearance from SPMO',type:'Activity',hours:'08:00'},
+];
+const monthNames = ['January','February','March','April','May'];
+
+function getMonthName(dateStr){
+  const m = parseInt(dateStr.split('/')[0]);
+  return monthNames[m-1] || '';
+}
+
+function buildWeekSelect(){
+  const sel = document.getElementById('weekSelect');
+  if(!sel) return;
+  sel.innerHTML = weeklyData.map((w,i)=>`<option value="${i}">${w.week} (${w.period})</option>`).join('');
+  showWeek(0);
+}
+
+function showWeek(idx){
+  const w = weeklyData[idx];
+  if(!w) return;
+  const skillTags = w.skills.map(s=>`<span class="tag tag-blue" style="font-size:0.7rem">${s}</span>`).join('');
+  const accs = w.accomplishments.map(a=>`
+    <li style="display:flex;align-items:flex-start;gap:0.5rem;padding:0.4rem 0;border-bottom:1px solid #f3f4f6;font-size:0.82rem;color:var(--text)">
+      <span style="color:var(--accent);flex-shrink:0;font-size:0.9rem;margin-top:1px">✓</span>${a}
+    </li>`).join('');
+  document.getElementById('weekDisplay').innerHTML = `
+    <div style="border:1px solid var(--border);border-radius:10px;overflow:hidden">
+      <!-- Week header banner -->
+      <div style="background:linear-gradient(135deg,var(--navy),var(--blue));padding:1.5rem;color:white;display:flex;align-items:center;gap:1.25rem">
+        <div style="width:64px;height:64px;border-radius:10px;background:rgba(255,255,255,0.15);display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;border:2px solid rgba(255,255,255,0.3)">
+          <span style="font-size:0.6rem;opacity:0.8;text-transform:uppercase;letter-spacing:1px">Week</span>
+          <span style="font-size:1.5rem;font-weight:800;line-height:1">${idx+1}</span>
+        </div>
+        <div>
+          <div style="font-size:1rem;font-weight:700;margin-bottom:0.25rem">${w.title}</div>
+          <div style="font-size:0.78rem;opacity:0.8">📅 ${w.period}</div>
+        </div>
+      </div>
+      <!-- Meta row -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--border)">
+        <div style="padding:0.75rem 1.25rem;border-right:1px solid var(--border)">
+          <div style="font-size:0.67rem;color:var(--muted);font-weight:500;margin-bottom:0.2rem">PROBLEMS MET</div>
+          <div style="font-size:0.82rem;color:var(--text);font-weight:500">${w.problems}</div>
+        </div>
+        <div style="padding:0.75rem 1.25rem">
+          <div style="font-size:0.67rem;color:var(--muted);font-weight:500;margin-bottom:0.2rem">REMARKS</div>
+          <div style="font-size:0.82rem;color:var(--text);font-weight:500">${w.remarks}</div>
+        </div>
+      </div>
+      <!-- Accomplishments -->
+      <div style="padding:1.25rem">
+        <div style="font-size:0.82rem;font-weight:700;color:var(--navy);margin-bottom:0.65rem">Key Accomplishments</div>
+        <ul style="list-style:none;margin:0;padding:0">${accs}</ul>
+      </div>
+      <!-- Skills -->
+      <div style="padding:0 1.25rem 1.25rem">
+        <div style="font-size:0.82rem;font-weight:700;color:var(--navy);margin-bottom:0.5rem">Skills Learned</div>
+        <div class="tags" style="margin:0">${skillTags}</div>
+      </div>
+    </div>
+    <!-- Week navigation buttons -->
+    <div style="display:flex;justify-content:space-between;margin-top:0.75rem">
+      <button onclick="navWeek(-1)" ${idx===0?'disabled style="opacity:0.4;cursor:default"':''} style="padding:0.5rem 1.1rem;border-radius:8px;border:1px solid var(--border);background:white;color:var(--muted);cursor:pointer;font-size:0.8rem;font-family:inherit;font-weight:500">← Previous Week</button>
+      <span style="font-size:0.78rem;color:var(--muted);line-height:2.4">${idx+1} / ${weeklyData.length}</span>
+      <button onclick="navWeek(1)" ${idx===weeklyData.length-1?'disabled style="opacity:0.4;cursor:default"':''} style="padding:0.5rem 1.1rem;border-radius:8px;border:1px solid var(--border);background:white;color:var(--muted);cursor:pointer;font-size:0.8rem;font-family:inherit;font-weight:500">Next Week →</button>
+    </div>`;
+}
+
+function navWeek(dir){
+  const sel = document.getElementById('weekSelect');
+  const newIdx = Math.max(0, Math.min(weeklyData.length-1, parseInt(sel.value)+dir));
+  sel.value = newIdx;
+  showWeek(newIdx);
+}
+
+// ── DTR TABLE ──────────────────────────────────────────────────────
+function renderDTR(){
+  const month = document.getElementById('dtrMonthFilter').value;
+  const type  = document.getElementById('dtrTypeFilter').value;
+  const filtered = dtrData.filter(r=>{
+    if(month && getMonthName(r.date) !== month) return false;
+    if(type  && r.type !== type) return false;
+    return true;
+  });
+  const tbody = document.getElementById('dtrBody');
+  const typeBadge = t => {
+    const colors = {Activity:'#e8f5e9;color:#2e7d32',Meeting:'#e8eaf6;color:#3949ab'};
+    const c = colors[t] || '#f3f4f6;color:#374151';
+    return `<span style="padding:0.2rem 0.55rem;border-radius:50px;font-size:0.7rem;font-weight:600;background:${c}">${t}</span>`;
+  };
+  tbody.innerHTML = filtered.map(r=>`
+    <tr>
+      <td style="white-space:nowrap;font-size:0.77rem">${r.date}</td>
+      <td style="font-size:0.78rem">${r.desc}</td>
+      <td>${typeBadge(r.type)}</td>
+      <td style="text-align:center;font-size:0.78rem;font-weight:600;color:var(--navy)">${r.hours}</td>
+    </tr>`).join('');
+  // total hours
+  let totalMins = 0;
+  filtered.forEach(r=>{
+    const [h,m] = r.hours.split(':').map(Number);
+    totalMins += h*60 + m;
+  });
+  const th = Math.floor(totalMins/60), tm = totalMins%60;
+  document.getElementById('dtrCount').textContent = `Showing ${filtered.length} of ${dtrData.length} records`;
+  document.getElementById('dtrTotalHours').textContent = `Filtered Total: ${th}h ${tm}m`;
+}
+function filterDTR(){ renderDTR(); }
+function clearDTRFilters(){
+  document.getElementById('dtrMonthFilter').value='';
+  document.getElementById('dtrTypeFilter').value='';
+  renderDTR();
+}
+
+// ── TERMINAL ANIMATION ──────────────────────────────────────────
+function runTerminalAnimation(){
+  const loading = document.getElementById('term-loading');
+  const output  = document.getElementById('term-output');
+  if(!loading || !output) return;
+  const frames = ['▌','▐','▌','▐'];
+  let i = 0;
+  const ticker = setInterval(()=>{
+    i++;
+    if(i < frames.length * 3){
+      loading.innerHTML = 'Loading student profile... ' + frames[i % frames.length];
+    } else {
+      clearInterval(ticker);
+      loading.innerHTML = 'Loading student profile... <span style="color:#3fb950">✔ Done</span>';
+      setTimeout(()=>{ output.style.display='block'; }, 300);
+    }
+  }, 150);
+}
+setTimeout(runTerminalAnimation, 600);
+
+// Init
+buildAppendixCards();
+buildWeekSelect();
+renderDTR();
+</script>
+</body>
+</html>
